@@ -1,0 +1,12 @@
+min_version = "2026.12.11"
+
+[tools]
+ruby = "4.0.10"
+
+[tasks.test]
+description = "Build the package and run the tests"
+run = [
+  "bundle install",
+  "bundle exec ruby -Ilib test/client.rb",
+  "gem build sphericon.gemspec --output tmp/sphericon.gem",
+]
