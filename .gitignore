@@ -1,3 +1,5 @@
 /tmp/
 /Gemfile.lock
 /.bundle/
+# The generator's own log differs from run to run.
+.kiota.log

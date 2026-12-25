@@ -8,5 +8,6 @@ description = "Build the package and run the tests"
 run = [
   "bundle install",
   "bundle exec ruby -Ilib test/client.rb",
+  "mkdir -p tmp",
   "gem build sphericon.gemspec --output tmp/sphericon.gem",
 ]
