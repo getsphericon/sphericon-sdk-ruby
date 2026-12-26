@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # The delivery figures every Channel reports of a broadcast, derived from its recipients and theirmessages: a Broadcast's summary answers them, and each Channel's figures on /site spread them besidethe figures of its own (ADR 0210).
+      # The delivery figures every Channel reports of a broadcast, derived from its recipients and theirmessages: a Broadcast's summary answers them, and each Channel's figures on /ui spread them besidethe figures of its own (ADR 0210).
       class BroadcastFigures
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
