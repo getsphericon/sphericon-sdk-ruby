@@ -19,7 +19,7 @@ pin it.
 
 ## Connect
 
-Create an API token in the workspace's **Settings → Developers** and keep it on the server. Call
+Create an API token in the workspace's **Settings → API access** and keep it on the server. Call
 `resume` to execute a request and read the typed response:
 
 ```ruby
