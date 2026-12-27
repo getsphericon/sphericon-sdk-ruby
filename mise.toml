@@ -1,7 +1,7 @@
 min_version = "2026.12.19"
 
 [tools]
-ruby = "4.0.10"
+ruby = "4.1.0"
 
 [tasks.test]
 description = "Build the package and run the tests"
