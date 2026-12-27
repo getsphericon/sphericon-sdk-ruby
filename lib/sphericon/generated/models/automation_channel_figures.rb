@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # Composed type wrapper for classes AutomationEmailFigures, AutomationSmsFigures, AutomationTelegramFigures
+      # Composed type wrapper for classes AutomationEmailFigures, AutomationSmsFigures, AutomationTelegramFigures, AutomationWhatsAppFigures
       class AutomationChannelFigures
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
@@ -37,6 +37,15 @@ module Sphericon
           @backing_store.set("AutomationTelegramFigures", value)
         end
 
+        # Composed type representation for type AutomationWhatsAppFigures
+        def automation_whats_app_figures
+          @backing_store.get("AutomationWhatsAppFigures")
+        end
+
+        def automation_whats_app_figures=(value)
+          @backing_store.set("AutomationWhatsAppFigures", value)
+        end
+
         # Stores model information.
         attr_accessor :backing_store
 
@@ -60,10 +69,13 @@ module Sphericon
             result.automation_sms_figures = Sphericon::Generated::Models::AutomationSmsFigures.new
           elsif mapping_value&.downcase == "telegram".downcase
             result.automation_telegram_figures = Sphericon::Generated::Models::AutomationTelegramFigures.new
+          elsif mapping_value&.downcase == "whatsapp".downcase
+            result.automation_whats_app_figures = Sphericon::Generated::Models::AutomationWhatsAppFigures.new
           else
             result.automation_email_figures = Sphericon::Generated::Models::AutomationEmailFigures.new
             result.automation_sms_figures = Sphericon::Generated::Models::AutomationSmsFigures.new
             result.automation_telegram_figures = Sphericon::Generated::Models::AutomationTelegramFigures.new
+            result.automation_whats_app_figures = Sphericon::Generated::Models::AutomationWhatsAppFigures.new
           end
           result
         end
@@ -71,7 +83,7 @@ module Sphericon
         # The deserialization information for the current model
         # @return a i_dictionary
         def get_field_deserializers
-          return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@backing_store.get("AutomationEmailFigures"), @backing_store.get("AutomationSmsFigures"), @backing_store.get("AutomationTelegramFigures")) if @backing_store.get("AutomationEmailFigures") || @backing_store.get("AutomationSmsFigures") || @backing_store.get("AutomationTelegramFigures")
+          return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@backing_store.get("AutomationEmailFigures"), @backing_store.get("AutomationSmsFigures"), @backing_store.get("AutomationTelegramFigures"), @backing_store.get("AutomationWhatsAppFigures")) if @backing_store.get("AutomationEmailFigures") || @backing_store.get("AutomationSmsFigures") || @backing_store.get("AutomationTelegramFigures") || @backing_store.get("AutomationWhatsAppFigures")
 
           {}
         end
@@ -82,7 +94,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
-          composed_values = [@backing_store.get("AutomationEmailFigures"), @backing_store.get("AutomationSmsFigures"), @backing_store.get("AutomationTelegramFigures")].compact
+          composed_values = [@backing_store.get("AutomationEmailFigures"), @backing_store.get("AutomationSmsFigures"), @backing_store.get("AutomationTelegramFigures"), @backing_store.get("AutomationWhatsAppFigures")].compact
           writer.write_object_value(nil, *composed_values) unless composed_values.empty?
         end
       end

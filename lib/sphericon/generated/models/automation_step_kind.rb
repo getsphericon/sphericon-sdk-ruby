@@ -15,6 +15,7 @@ module Sphericon
         Email: "email",
         Telegram: "telegram",
         Sms: "sms",
+        Whatsapp: "whatsapp",
         Wait: "wait",
         Wait_until: "wait_until",
         End_escaped: "end",

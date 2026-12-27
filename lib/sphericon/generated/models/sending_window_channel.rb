@@ -3,9 +3,10 @@
 module Sphericon
   module Generated
     module Models
-      # A Channel a Sending window holds (ADR 0134): only SMS, since email and Telegram go out at anyhour
+      # A Channel a Sending window holds (ADR 0134): SMS and WhatsApp, since email and Telegram go out atany hour
       SendingWindowChannel = {
-        Sms: "sms"
+        Sms: "sms",
+        Whatsapp: "whatsapp"
       }.freeze
     end
   end

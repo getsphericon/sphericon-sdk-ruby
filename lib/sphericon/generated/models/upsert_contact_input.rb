@@ -157,6 +157,15 @@ module Sphericon
           @backing_store.set("timeZone", value)
         end
 
+        # The evidence of the WhatsApp consent the contact's phone gave outside sphericon: records an`imported` WhatsApp confirmation for the phone, as `POST /confirmations` does. Without it aphone stays unreachable on WhatsApp. An item with it and no phone fails
+        def whatsapp_consent
+          @backing_store.get("whatsappConsent")
+        end
+
+        def whatsapp_consent=(value)
+          @backing_store.set("whatsappConsent", value)
+        end
+
         # Instantiates a new UpsertContactInput and sets the default values.
         # @return a void
         def initialize
@@ -191,7 +200,8 @@ module Sphericon
             "smsConsent" => ->(n) { @backing_store.set("smsConsent", n.get_object_value(->(pn) { Sphericon::Generated::Models::ImportedConsentEvidence.create_from_discriminator_value(pn) })) },
             "subjectId" => ->(n) { @backing_store.set("subjectId", n.get_object_value(->(pn) { Sphericon::Generated::Models::UpsertContactInputSubjectId.create_from_discriminator_value(pn) })) },
             "tags" => ->(n) { @backing_store.set("tags", n.get_collection_of_primitive_values(String)) },
-            "timeZone" => ->(n) { @backing_store.set("timeZone", n.get_object_value(->(pn) { Sphericon::Generated::Models::TimeZoneName.create_from_discriminator_value(pn) })) }
+            "timeZone" => ->(n) { @backing_store.set("timeZone", n.get_object_value(->(pn) { Sphericon::Generated::Models::TimeZoneName.create_from_discriminator_value(pn) })) },
+            "whatsappConsent" => ->(n) { @backing_store.set("whatsappConsent", n.get_object_value(->(pn) { Sphericon::Generated::Models::ImportedConsentEvidence.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -217,6 +227,7 @@ module Sphericon
           writer.write_object_value("subjectId", @backing_store.get("subjectId"))
           writer.write_collection_of_primitive_values("tags", @backing_store.get("tags"))
           writer.write_object_value("timeZone", @backing_store.get("timeZone"))
+          writer.write_object_value("whatsappConsent", @backing_store.get("whatsappConsent"))
         end
       end
     end

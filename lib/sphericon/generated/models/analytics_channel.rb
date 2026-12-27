@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # Composed type wrapper for classes AnalyticsEmailRow, AnalyticsSmsRow, AnalyticsTelegramRow
+      # Composed type wrapper for classes AnalyticsEmailRow, AnalyticsSmsRow, AnalyticsTelegramRow, AnalyticsWhatsAppRow
       class AnalyticsChannel
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
@@ -37,6 +37,15 @@ module Sphericon
           @backing_store.set("AnalyticsTelegramRow", value)
         end
 
+        # Composed type representation for type AnalyticsWhatsAppRow
+        def analytics_whats_app_row
+          @backing_store.get("AnalyticsWhatsAppRow")
+        end
+
+        def analytics_whats_app_row=(value)
+          @backing_store.set("AnalyticsWhatsAppRow", value)
+        end
+
         # Stores model information.
         attr_accessor :backing_store
 
@@ -60,10 +69,13 @@ module Sphericon
             result.analytics_sms_row = Sphericon::Generated::Models::AnalyticsSmsRow.new
           elsif mapping_value&.downcase == "telegram".downcase
             result.analytics_telegram_row = Sphericon::Generated::Models::AnalyticsTelegramRow.new
+          elsif mapping_value&.downcase == "whatsapp".downcase
+            result.analytics_whats_app_row = Sphericon::Generated::Models::AnalyticsWhatsAppRow.new
           else
             result.analytics_email_row = Sphericon::Generated::Models::AnalyticsEmailRow.new
             result.analytics_sms_row = Sphericon::Generated::Models::AnalyticsSmsRow.new
             result.analytics_telegram_row = Sphericon::Generated::Models::AnalyticsTelegramRow.new
+            result.analytics_whats_app_row = Sphericon::Generated::Models::AnalyticsWhatsAppRow.new
           end
           result
         end
@@ -71,7 +83,7 @@ module Sphericon
         # The deserialization information for the current model
         # @return a i_dictionary
         def get_field_deserializers
-          return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@backing_store.get("AnalyticsEmailRow"), @backing_store.get("AnalyticsSmsRow"), @backing_store.get("AnalyticsTelegramRow")) if @backing_store.get("AnalyticsEmailRow") || @backing_store.get("AnalyticsSmsRow") || @backing_store.get("AnalyticsTelegramRow")
+          return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@backing_store.get("AnalyticsEmailRow"), @backing_store.get("AnalyticsSmsRow"), @backing_store.get("AnalyticsTelegramRow"), @backing_store.get("AnalyticsWhatsAppRow")) if @backing_store.get("AnalyticsEmailRow") || @backing_store.get("AnalyticsSmsRow") || @backing_store.get("AnalyticsTelegramRow") || @backing_store.get("AnalyticsWhatsAppRow")
 
           {}
         end
@@ -82,7 +94,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
-          composed_values = [@backing_store.get("AnalyticsEmailRow"), @backing_store.get("AnalyticsSmsRow"), @backing_store.get("AnalyticsTelegramRow")].compact
+          composed_values = [@backing_store.get("AnalyticsEmailRow"), @backing_store.get("AnalyticsSmsRow"), @backing_store.get("AnalyticsTelegramRow"), @backing_store.get("AnalyticsWhatsAppRow")].compact
           writer.write_object_value(nil, *composed_values) unless composed_values.empty?
         end
       end

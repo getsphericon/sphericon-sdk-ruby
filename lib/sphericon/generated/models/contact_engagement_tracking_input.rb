@@ -31,6 +31,15 @@ module Sphericon
           @backing_store.set("sms", value)
         end
 
+        # The consent of the contact's phone on WhatsApp: the item's, else the one the contact has
+        def whatsapp
+          @backing_store.get("whatsapp")
+        end
+
+        def whatsapp=(value)
+          @backing_store.set("whatsapp", value)
+        end
+
         # Instantiates a new ContactEngagementTrackingInput and sets the default values.
         # @return a void
         def initialize
@@ -51,7 +60,8 @@ module Sphericon
         def get_field_deserializers
           {
             "email" => ->(n) { @backing_store.set("email", n.get_object_value(->(pn) { Sphericon::Generated::Models::EngagementTrackingObservationInput.create_from_discriminator_value(pn) })) },
-            "sms" => ->(n) { @backing_store.set("sms", n.get_object_value(->(pn) { Sphericon::Generated::Models::EngagementTrackingObservationInput.create_from_discriminator_value(pn) })) }
+            "sms" => ->(n) { @backing_store.set("sms", n.get_object_value(->(pn) { Sphericon::Generated::Models::EngagementTrackingObservationInput.create_from_discriminator_value(pn) })) },
+            "whatsapp" => ->(n) { @backing_store.set("whatsapp", n.get_object_value(->(pn) { Sphericon::Generated::Models::EngagementTrackingObservationInput.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -63,6 +73,7 @@ module Sphericon
 
           writer.write_object_value("email", @backing_store.get("email"))
           writer.write_object_value("sms", @backing_store.get("sms"))
+          writer.write_object_value("whatsapp", @backing_store.get("whatsapp"))
         end
       end
     end

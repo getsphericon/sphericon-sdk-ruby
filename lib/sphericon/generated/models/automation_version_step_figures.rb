@@ -23,6 +23,15 @@ module Sphericon
         # Stores model information.
         attr_accessor :backing_store
 
+        # Tracked messages a person clicked, each once; over `revenuePerRecipient.trackedMessages` itis the Step's click rate
+        def clicked
+          @backing_store.get("clicked")
+        end
+
+        def clicked=(value)
+          @backing_store.set("clicked", value)
+        end
+
         # Delivery and engagement on the Step's Channel in this sending version
         def figures
           @backing_store.get("figures")
@@ -113,6 +122,15 @@ module Sphericon
           @backing_store.set("waitingByCause", value)
         end
 
+        # Each Result after a click of these messages (ADR 0404): its rate is over the same trackedmessages as the click rate
+        def workspace_results
+          @backing_store.get("workspaceResults")
+        end
+
+        def workspace_results=(value)
+          @backing_store.set("workspaceResults", value)
+        end
+
         # Instantiates a new AutomationVersionStepFigures and sets the default values.
         # @return a void
         def initialize
@@ -133,6 +151,7 @@ module Sphericon
         # @return a i_dictionary
         def get_field_deserializers
           {
+            "clicked" => ->(n) { @backing_store.set("clicked", n.get_number_value) },
             "figures" => ->(n) { @backing_store.set("figures", n.get_object_value(->(pn) { Sphericon::Generated::Models::AutomationChannelFigures.create_from_discriminator_value(pn) })) },
             "revenuePerRecipient" => ->(n) { @backing_store.set("revenuePerRecipient", n.get_object_value(->(pn) { Sphericon::Generated::Models::RevenuePerRecipient.create_from_discriminator_value(pn) })) },
             "sent" => ->(n) { @backing_store.set("sent", n.get_number_value) },
@@ -142,7 +161,8 @@ module Sphericon
             "stepId" => ->(n) { @backing_store.set("stepId", n.get_guid_value) },
             "unconfirmed" => ->(n) { @backing_store.set("unconfirmed", n.get_number_value) },
             "version" => ->(n) { @backing_store.set("version", n.get_number_value) },
-            "waitingByCause" => ->(n) { @backing_store.set("waitingByCause", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::DeferralCauseCount.create_from_discriminator_value(pn) })) }
+            "waitingByCause" => ->(n) { @backing_store.set("waitingByCause", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::DeferralCauseCount.create_from_discriminator_value(pn) })) },
+            "workspaceResults" => ->(n) { @backing_store.set("workspaceResults", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::WorkspaceResultNamedFigure.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -152,6 +172,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
+          writer.write_number_value("clicked", @backing_store.get("clicked"))
           writer.write_object_value("figures", @backing_store.get("figures"))
           writer.write_object_value("revenuePerRecipient", @backing_store.get("revenuePerRecipient"))
           writer.write_number_value("sent", @backing_store.get("sent"))
@@ -162,6 +183,7 @@ module Sphericon
           writer.write_number_value("unconfirmed", @backing_store.get("unconfirmed"))
           writer.write_number_value("version", @backing_store.get("version"))
           writer.write_collection_of_object_values("waitingByCause", @backing_store.get("waitingByCause"))
+          writer.write_collection_of_object_values("workspaceResults", @backing_store.get("workspaceResults"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

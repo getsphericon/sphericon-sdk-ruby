@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # Composed type wrapper for classes ApplyTagStepInput, BranchStepInput, EmailStepInput, EndStepInput, EnrollStepInput, HttpStepInput, NotifyStepInput, RecordOptOutStepInput, RemoveTagStepInput, SetFieldStepInput, SmsStepInput, SplitStepInput, TelegramStepInput, WaitForEventStepInput, WaitStepInput, WaitUntilStepInput
+      # Composed type wrapper for classes ApplyTagStepInput, BranchStepInput, EmailStepInput, EndStepInput, EnrollStepInput, HttpStepInput, NotifyStepInput, RecordOptOutStepInput, RemoveTagStepInput, SetFieldStepInput, SmsStepInput, SplitStepInput, TelegramStepInput, WaitForEventStepInput, WaitStepInput, WaitUntilStepInput, WhatsAppStepInput
       class AutomationStepInput
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
@@ -157,6 +157,15 @@ module Sphericon
           @backing_store.set("WaitUntilStepInput", value)
         end
 
+        # Composed type representation for type WhatsAppStepInput
+        def whats_app_step_input
+          @backing_store.get("WhatsAppStepInput")
+        end
+
+        def whats_app_step_input=(value)
+          @backing_store.set("WhatsAppStepInput", value)
+        end
+
         # Instantiates a new AutomationStepInput and sets the default values.
         # @return a void
         def initialize
@@ -203,6 +212,8 @@ module Sphericon
             result.wait_step_input = Sphericon::Generated::Models::WaitStepInput.new
           elsif mapping_value&.downcase == "wait_until".downcase
             result.wait_until_step_input = Sphericon::Generated::Models::WaitUntilStepInput.new
+          elsif mapping_value&.downcase == "whatsapp".downcase
+            result.whats_app_step_input = Sphericon::Generated::Models::WhatsAppStepInput.new
           else
             result.apply_tag_step_input = Sphericon::Generated::Models::ApplyTagStepInput.new
             result.branch_step_input = Sphericon::Generated::Models::BranchStepInput.new
@@ -220,6 +231,7 @@ module Sphericon
             result.wait_for_event_step_input = Sphericon::Generated::Models::WaitForEventStepInput.new
             result.wait_step_input = Sphericon::Generated::Models::WaitStepInput.new
             result.wait_until_step_input = Sphericon::Generated::Models::WaitUntilStepInput.new
+            result.whats_app_step_input = Sphericon::Generated::Models::WhatsAppStepInput.new
           end
           result
         end
@@ -227,7 +239,7 @@ module Sphericon
         # The deserialization information for the current model
         # @return a i_dictionary
         def get_field_deserializers
-          return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@backing_store.get("ApplyTagStepInput"), @backing_store.get("BranchStepInput"), @backing_store.get("EmailStepInput"), @backing_store.get("EndStepInput"), @backing_store.get("EnrollStepInput"), @backing_store.get("HttpStepInput"), @backing_store.get("NotifyStepInput"), @backing_store.get("RecordOptOutStepInput"), @backing_store.get("RemoveTagStepInput"), @backing_store.get("SetFieldStepInput"), @backing_store.get("SmsStepInput"), @backing_store.get("SplitStepInput"), @backing_store.get("TelegramStepInput"), @backing_store.get("WaitForEventStepInput"), @backing_store.get("WaitStepInput"), @backing_store.get("WaitUntilStepInput")) if @backing_store.get("ApplyTagStepInput") || @backing_store.get("BranchStepInput") || @backing_store.get("EmailStepInput") || @backing_store.get("EndStepInput") || @backing_store.get("EnrollStepInput") || @backing_store.get("HttpStepInput") || @backing_store.get("NotifyStepInput") || @backing_store.get("RecordOptOutStepInput") || @backing_store.get("RemoveTagStepInput") || @backing_store.get("SetFieldStepInput") || @backing_store.get("SmsStepInput") || @backing_store.get("SplitStepInput") || @backing_store.get("TelegramStepInput") || @backing_store.get("WaitForEventStepInput") || @backing_store.get("WaitStepInput") || @backing_store.get("WaitUntilStepInput")
+          return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@backing_store.get("ApplyTagStepInput"), @backing_store.get("BranchStepInput"), @backing_store.get("EmailStepInput"), @backing_store.get("EndStepInput"), @backing_store.get("EnrollStepInput"), @backing_store.get("HttpStepInput"), @backing_store.get("NotifyStepInput"), @backing_store.get("RecordOptOutStepInput"), @backing_store.get("RemoveTagStepInput"), @backing_store.get("SetFieldStepInput"), @backing_store.get("SmsStepInput"), @backing_store.get("SplitStepInput"), @backing_store.get("TelegramStepInput"), @backing_store.get("WaitForEventStepInput"), @backing_store.get("WaitStepInput"), @backing_store.get("WaitUntilStepInput"), @backing_store.get("WhatsAppStepInput")) if @backing_store.get("ApplyTagStepInput") || @backing_store.get("BranchStepInput") || @backing_store.get("EmailStepInput") || @backing_store.get("EndStepInput") || @backing_store.get("EnrollStepInput") || @backing_store.get("HttpStepInput") || @backing_store.get("NotifyStepInput") || @backing_store.get("RecordOptOutStepInput") || @backing_store.get("RemoveTagStepInput") || @backing_store.get("SetFieldStepInput") || @backing_store.get("SmsStepInput") || @backing_store.get("SplitStepInput") || @backing_store.get("TelegramStepInput") || @backing_store.get("WaitForEventStepInput") || @backing_store.get("WaitStepInput") || @backing_store.get("WaitUntilStepInput") || @backing_store.get("WhatsAppStepInput")
 
           {}
         end
@@ -238,7 +250,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
-          composed_values = [@backing_store.get("ApplyTagStepInput"), @backing_store.get("BranchStepInput"), @backing_store.get("EmailStepInput"), @backing_store.get("EndStepInput"), @backing_store.get("EnrollStepInput"), @backing_store.get("HttpStepInput"), @backing_store.get("NotifyStepInput"), @backing_store.get("RecordOptOutStepInput"), @backing_store.get("RemoveTagStepInput"), @backing_store.get("SetFieldStepInput"), @backing_store.get("SmsStepInput"), @backing_store.get("SplitStepInput"), @backing_store.get("TelegramStepInput"), @backing_store.get("WaitForEventStepInput"), @backing_store.get("WaitStepInput"), @backing_store.get("WaitUntilStepInput")].compact
+          composed_values = [@backing_store.get("ApplyTagStepInput"), @backing_store.get("BranchStepInput"), @backing_store.get("EmailStepInput"), @backing_store.get("EndStepInput"), @backing_store.get("EnrollStepInput"), @backing_store.get("HttpStepInput"), @backing_store.get("NotifyStepInput"), @backing_store.get("RecordOptOutStepInput"), @backing_store.get("RemoveTagStepInput"), @backing_store.get("SetFieldStepInput"), @backing_store.get("SmsStepInput"), @backing_store.get("SplitStepInput"), @backing_store.get("TelegramStepInput"), @backing_store.get("WaitForEventStepInput"), @backing_store.get("WaitStepInput"), @backing_store.get("WaitUntilStepInput"), @backing_store.get("WhatsAppStepInput")].compact
           writer.write_object_value(nil, *composed_values) unless composed_values.empty?
         end
       end

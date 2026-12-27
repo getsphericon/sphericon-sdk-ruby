@@ -53,7 +53,9 @@ require_relative "./unsubscribes/unsubscribes_request_builder"
 require_relative "./visitors/visitors_request_builder"
 require_relative "./webhook_attempts/webhook_attempts_request_builder"
 require_relative "./webhooks/webhooks_request_builder"
+require_relative "./whatsapp_broadcasts/whatsapp_broadcasts_request_builder"
 require_relative "./workspace/workspace_request_builder"
+require_relative "./workspace_results/workspace_results_request_builder"
 
 module Sphericon
   module Generated
@@ -294,9 +296,19 @@ module Sphericon
         Sphericon::Generated::Webhooks::WebhooksRequestBuilder.new(@path_parameters, @request_adapter)
       end
 
+      # The whatsappBroadcasts property
+      def whatsapp_broadcasts
+        Sphericon::Generated::WhatsappBroadcasts::WhatsappBroadcastsRequestBuilder.new(@path_parameters, @request_adapter)
+      end
+
       # The workspace property
       def workspace
         Sphericon::Generated::Workspace::WorkspaceRequestBuilder.new(@path_parameters, @request_adapter)
+      end
+
+      # The workspaceResults property
+      def workspace_results
+        Sphericon::Generated::WorkspaceResults::WorkspaceResultsRequestBuilder.new(@path_parameters, @request_adapter)
       end
 
       # Instantiates a new ApiClient and sets the default values.

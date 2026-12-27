@@ -6,8 +6,9 @@ module Sphericon
       # A Channel whose messages track opens and clicks, so a Destination on it can consent to being tracked (ADR 0120)
       EngagementTrackingChannel = {
         Email: "email",
+        Telegram: "telegram",
         Sms: "sms",
-        Telegram: "telegram"
+        Whatsapp: "whatsapp"
       }.freeze
     end
   end

@@ -12,7 +12,8 @@ module Sphericon
         Rule: "rule",
         Enrollment: "enrollment",
         OnsiteForm: "onsiteForm",
-        AdAudience: "adAudience"
+        AdAudience: "adAudience",
+        WorkspaceResult: "workspaceResult"
       }.freeze
     end
   end

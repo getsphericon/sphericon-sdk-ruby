@@ -59,6 +59,15 @@ module Sphericon
           @backing_store.set("status", value)
         end
 
+        # The address the item likely meant, set with the `email_typo` warning; null otherwise and whenthe item failed. The suggestion is never written to the contact
+        def suggested_email
+          @backing_store.get("suggestedEmail")
+        end
+
+        def suggested_email=(value)
+          @backing_store.set("suggestedEmail", value)
+        end
+
         # Traits of the item worth a look; absent when there are none or the item failed
         def warnings
           @backing_store.get("warnings")
@@ -92,6 +101,7 @@ module Sphericon
             "error" => ->(n) { @backing_store.set("error", n.get_object_value(->(pn) { Sphericon::Generated::Models::ProblemDetails.create_from_discriminator_value(pn) })) },
             "index" => ->(n) { @backing_store.set("index", n.get_number_value) },
             "status" => ->(n) { @backing_store.set("status", n.get_enum_value(Sphericon::Generated::Models::ContactBatchStatus)) },
+            "suggestedEmail" => ->(n) { @backing_store.set("suggestedEmail", n.get_object_value(->(pn) { Sphericon::Generated::Models::EmailAddress.create_from_discriminator_value(pn) })) },
             "warnings" => ->(n) { @backing_store.set("warnings", n.get_collection_of_enum_values(Sphericon::Generated::Models::ContactBatchWarning)) }
           }
         end
@@ -106,6 +116,7 @@ module Sphericon
           writer.write_object_value("error", @backing_store.get("error"))
           writer.write_number_value("index", @backing_store.get("index"))
           writer.write_enum_value("status", @backing_store.get("status"))
+          writer.write_object_value("suggestedEmail", @backing_store.get("suggestedEmail"))
           writer.write_collection_of_enum_values("warnings", @backing_store.get("warnings"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end

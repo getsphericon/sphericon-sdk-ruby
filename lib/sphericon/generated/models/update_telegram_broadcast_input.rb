@@ -13,15 +13,6 @@ module Sphericon
         # Stores model information.
         attr_accessor :backing_store
 
-        # What the broadcast says; an omitted field of it keeps its value. Omitted keeps the content.
-        def content
-          @backing_store.get("content")
-        end
-
-        def content=(value)
-          @backing_store.set("content", value)
-        end
-
         # Sending integration, of the broadcast's Channel; null means the Channel's default. A change to an archived integration, or to one of another Channel, is refused with 400; the stored one written again is kept.
         def integration_id
           @backing_store.get("integrationId")
@@ -58,6 +49,15 @@ module Sphericon
           @backing_store.set("topicId", value)
         end
 
+        # What the broadcast says, one Variant for now; an omitted field of it keeps its value. Omitted keeps the content.
+        def variants
+          @backing_store.get("variants")
+        end
+
+        def variants=(value)
+          @backing_store.set("variants", value)
+        end
+
         # Instantiates a new UpdateTelegramBroadcastInput and sets the default values.
         # @return a void
         def initialize
@@ -77,11 +77,11 @@ module Sphericon
         # @return a i_dictionary
         def get_field_deserializers
           {
-            "content" => ->(n) { @backing_store.set("content", n.get_object_value(->(pn) { Sphericon::Generated::Models::TelegramBroadcastContentInput.create_from_discriminator_value(pn) })) },
             "integrationId" => ->(n) { @backing_store.set("integrationId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
             "name" => ->(n) { @backing_store.set("name", n.get_string_value) },
             "segmentId" => ->(n) { @backing_store.set("segmentId", n.get_string_value) },
-            "topicId" => ->(n) { @backing_store.set("topicId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) }
+            "topicId" => ->(n) { @backing_store.set("topicId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
+            "variants" => ->(n) { @backing_store.set("variants", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::UpdateTelegramBroadcastVariantInput.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -91,11 +91,11 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
-          writer.write_object_value("content", @backing_store.get("content"))
           writer.write_object_value("integrationId", @backing_store.get("integrationId"))
           writer.write_string_value("name", @backing_store.get("name"))
           writer.write_string_value("segmentId", @backing_store.get("segmentId"))
           writer.write_object_value("topicId", @backing_store.get("topicId"))
+          writer.write_collection_of_object_values("variants", @backing_store.get("variants"))
         end
       end
     end

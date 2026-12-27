@@ -111,7 +111,7 @@ module Sphericon
             "contactId" => ->(n) { @backing_store.set("contactId", n.get_string_value) },
             "email" => ->(n) { @backing_store.set("email", n.get_object_value(->(pn) { Sphericon::Generated::Models::TelegramUnsubscribedWebhookDataEmail.create_from_discriminator_value(pn) })) },
             "integrationId" => ->(n) { @backing_store.set("integrationId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
-            "scope" => ->(n) { @backing_store.set("scope", n.get_object_value(->(pn) { Sphericon::Generated::Models::TelegramOptOutWebhookScope.create_from_discriminator_value(pn) })) },
+            "scope" => ->(n) { @backing_store.set("scope", n.get_object_value(->(pn) { Sphericon::Generated::Models::OptOutWebhookScope.create_from_discriminator_value(pn) })) },
             "via" => ->(n) { @backing_store.set("via", n.get_enum_value(Sphericon::Generated::Models::OptOutVia)) }
           }
         end

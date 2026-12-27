@@ -20,7 +20,7 @@ module Sphericon
           @backing_store.set("AdditionalData", value)
         end
 
-        # The bound in the minor unit of `currency` (cents for USD, whole yen for JPY): zero or more
+        # The bound, a decimal string in the main unit of `currency`, such as `50.00` or `50` for USD: zero ormore, and refused with more decimal places than ISO 4217 gives the currency
         def amount
           @backing_store.get("amount")
         end
@@ -97,7 +97,7 @@ module Sphericon
         # @return a i_dictionary
         def get_field_deserializers
           {
-            "amount" => ->(n) { @backing_store.set("amount", n.get_number_value) },
+            "amount" => ->(n) { @backing_store.set("amount", n.get_string_value) },
             "currency" => ->(n) { @backing_store.set("currency", n.get_string_value) },
             "line" => ->(n) { @backing_store.set("line", n.get_object_value(->(pn) { Sphericon::Generated::Models::LineFilter.create_from_discriminator_value(pn) })) },
             "measure" => ->(n) { @backing_store.set("measure", n.get_enum_value(Sphericon::Generated::Models::OrderRevenueTestMeasure)) },
@@ -112,7 +112,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
-          writer.write_number_value("amount", @backing_store.get("amount"))
+          writer.write_string_value("amount", @backing_store.get("amount"))
           writer.write_string_value("currency", @backing_store.get("currency"))
           writer.write_object_value("line", @backing_store.get("line"))
           writer.write_enum_value("measure", @backing_store.get("measure"))

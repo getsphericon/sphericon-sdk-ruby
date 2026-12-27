@@ -11,6 +11,15 @@ module Sphericon
         include MicrosoftKiotaAbstractions::BackedModel
         include MicrosoftKiotaAbstractions::AdditionalDataHolder
 
+        # The Callback setup of the Connection's own address, where the Provider also posts to it; absent elsewhere.
+        def account_callback
+          @backing_store.get("accountCallback")
+        end
+
+        def account_callback=(value)
+          @backing_store.set("accountCallback", value)
+        end
+
         # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
         def additional_data
           @backing_store.get("AdditionalData")
@@ -32,7 +41,7 @@ module Sphericon
         # Stores model information.
         attr_accessor :backing_store
 
-        # How an SMS sender's callbacks reach the Integration's hook; absent for a sender of another Channel.
+        # How an SMS or a WhatsApp sender's callbacks reach the Integration's hook; absent for a sender ofanother Channel.
         def callback_setup
           @backing_store.get("callbackSetup")
         end
@@ -86,6 +95,15 @@ module Sphericon
           @backing_store.set("values", value)
         end
 
+        # The token to paste into the Provider beside `hookUrl`, where the Provider asks for one; presentonly while `callbackSetup` is `manual`.
+        def verify_token
+          @backing_store.get("verifyToken")
+        end
+
+        def verify_token=(value)
+          @backing_store.set("verifyToken", value)
+        end
+
         # Instantiates a new IntegrationConfig and sets the default values.
         # @return a void
         def initialize
@@ -106,13 +124,15 @@ module Sphericon
         # @return a i_dictionary
         def get_field_deserializers
           {
+            "accountCallback" => ->(n) { @backing_store.set("accountCallback", n.get_object_value(->(pn) { Sphericon::Generated::Models::AccountCallback.create_from_discriminator_value(pn) })) },
             "address" => ->(n) { @backing_store.set("address", n.get_string_value) },
             "callbackSetup" => ->(n) { @backing_store.set("callbackSetup", n.get_enum_value(Sphericon::Generated::Models::CallbackSetup)) },
             "channel" => ->(n) { @backing_store.set("channel", n.get_enum_value(Sphericon::Generated::Models::IntegrationChannel)) },
             "connectionId" => ->(n) { @backing_store.set("connectionId", n.get_string_value) },
             "kind" => ->(n) { @backing_store.set("kind", n.get_enum_value(Sphericon::Generated::Models::IntegrationConfigKind)) },
             "providerId" => ->(n) { @backing_store.set("providerId", n.get_string_value) },
-            "values" => ->(n) { @backing_store.set("values", n.get_object_value(->(pn) { Sphericon::Generated::Models::SenderValues.create_from_discriminator_value(pn) })) }
+            "values" => ->(n) { @backing_store.set("values", n.get_object_value(->(pn) { Sphericon::Generated::Models::SenderValues.create_from_discriminator_value(pn) })) },
+            "verifyToken" => ->(n) { @backing_store.set("verifyToken", n.get_string_value) }
           }
         end
 
@@ -122,6 +142,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
+          writer.write_object_value("accountCallback", @backing_store.get("accountCallback"))
           writer.write_string_value("address", @backing_store.get("address"))
           writer.write_enum_value("callbackSetup", @backing_store.get("callbackSetup"))
           writer.write_enum_value("channel", @backing_store.get("channel"))
@@ -129,6 +150,7 @@ module Sphericon
           writer.write_enum_value("kind", @backing_store.get("kind"))
           writer.write_string_value("providerId", @backing_store.get("providerId"))
           writer.write_object_value("values", @backing_store.get("values"))
+          writer.write_string_value("verifyToken", @backing_store.get("verifyToken"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

@@ -42,15 +42,6 @@ module Sphericon
           @backing_store.set("channel", value)
         end
 
-        # What the broadcast says, in the shape of its Channel
-        def content
-          @backing_store.get("content")
-        end
-
-        def content=(value)
-          @backing_store.set("content", value)
-        end
-
         # Creation timestamp
         def created_at
           @backing_store.get("createdAt")
@@ -67,6 +58,15 @@ module Sphericon
 
         def failed_at=(value)
           @backing_store.set("failedAt", value)
+        end
+
+        # Sender email address; null is the integration's default
+        def from_email
+          @backing_store.get("fromEmail")
+        end
+
+        def from_email=(value)
+          @backing_store.set("fromEmail", value)
         end
 
         # Unique identifier
@@ -159,6 +159,15 @@ module Sphericon
           @backing_store.set("updatedAt", value)
         end
 
+        # What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One for now.
+        def variants
+          @backing_store.get("variants")
+        end
+
+        def variants=(value)
+          @backing_store.set("variants", value)
+        end
+
         # Instantiates a new EmailBroadcastResource and sets the default values.
         # @return a void
         def initialize
@@ -181,9 +190,9 @@ module Sphericon
           {
             "archivedAt" => ->(n) { @backing_store.set("archivedAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
             "channel" => ->(n) { @backing_store.set("channel", n.get_enum_value(Sphericon::Generated::Models::EmailBroadcastResourceChannel)) },
-            "content" => ->(n) { @backing_store.set("content", n.get_object_value(->(pn) { Sphericon::Generated::Models::EmailBroadcastContent.create_from_discriminator_value(pn) })) },
             "createdAt" => ->(n) { @backing_store.set("createdAt", n.get_date_time_value) },
             "failedAt" => ->(n) { @backing_store.set("failedAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
+            "fromEmail" => ->(n) { @backing_store.set("fromEmail", n.get_object_value(->(pn) { Sphericon::Generated::Models::EmailAddress.create_from_discriminator_value(pn) })) },
             "id" => ->(n) { @backing_store.set("id", n.get_string_value) },
             "name" => ->(n) { @backing_store.set("name", n.get_string_value) },
             "revision" => ->(n) { @backing_store.set("revision", n.get_number_value) },
@@ -193,7 +202,8 @@ module Sphericon
             "sendState" => ->(n) { @backing_store.set("sendState", n.get_enum_value(Sphericon::Generated::Models::BroadcastSendState)) },
             "sentAt" => ->(n) { @backing_store.set("sentAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
             "topicId" => ->(n) { @backing_store.set("topicId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
-            "updatedAt" => ->(n) { @backing_store.set("updatedAt", n.get_date_time_value) }
+            "updatedAt" => ->(n) { @backing_store.set("updatedAt", n.get_date_time_value) },
+            "variants" => ->(n) { @backing_store.set("variants", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::EmailBroadcastVariant.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -205,9 +215,9 @@ module Sphericon
 
           writer.write_object_value("archivedAt", @backing_store.get("archivedAt"))
           writer.write_enum_value("channel", @backing_store.get("channel"))
-          writer.write_object_value("content", @backing_store.get("content"))
           writer.write_date_time_value("createdAt", @backing_store.get("createdAt"))
           writer.write_object_value("failedAt", @backing_store.get("failedAt"))
+          writer.write_object_value("fromEmail", @backing_store.get("fromEmail"))
           writer.write_string_value("id", @backing_store.get("id"))
           writer.write_string_value("name", @backing_store.get("name"))
           writer.write_number_value("revision", @backing_store.get("revision"))
@@ -218,6 +228,7 @@ module Sphericon
           writer.write_object_value("sentAt", @backing_store.get("sentAt"))
           writer.write_object_value("topicId", @backing_store.get("topicId"))
           writer.write_date_time_value("updatedAt", @backing_store.get("updatedAt"))
+          writer.write_collection_of_object_values("variants", @backing_store.get("variants"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

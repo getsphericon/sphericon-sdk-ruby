@@ -6,7 +6,8 @@ module Sphericon
       # Channels whose providers report final delivery.
       MessageDeliveryChannel = {
         Email: "email",
-        Sms: "sms"
+        Sms: "sms",
+        Whatsapp: "whatsapp"
       }.freeze
     end
   end

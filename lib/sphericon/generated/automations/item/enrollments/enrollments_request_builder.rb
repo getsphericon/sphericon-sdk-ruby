@@ -57,10 +57,10 @@ module Sphericon
 
             # List an Automation's Enrollments, newest first. Needs the enrollments:read and contacts:read scopes.
             class EnrollmentsRequestBuilderGetQueryParameters
-              # The number of the page, from 1: 1 when absent. A page past the last one is empty
+              # From 1; a page past the last one is empty
               attr_accessor :page
 
-              # Most items on the page: 25 when absent, at most 100; a larger size is refused
+              # Most items on the page
               attr_accessor :page_size
 
               # Only Enrollments in this progress state

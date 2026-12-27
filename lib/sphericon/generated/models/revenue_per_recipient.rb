@@ -20,7 +20,7 @@ module Sphericon
           @backing_store.set("AdditionalData", value)
         end
 
-        # Net revenue of the Orders credited to clicks of the tracked messages, refunds included, in the minor unit of the Reporting currency
+        # Net revenue of the Orders credited to clicks of the tracked messages, refunds included
         def amount
           @backing_store.get("amount")
         end
@@ -59,7 +59,7 @@ module Sphericon
           @backing_store.set("trackedMessages", value)
         end
 
-        # `amount` over `trackedMessages`, in the minor unit of the Reporting currency, unrounded; null with no Reporting currency or no tracked message
+        # `amount` over `trackedMessages`, in the main unit of the Reporting currency (dollars for USD), unrounded; null with no Reporting currency or no tracked message
         def value
           @backing_store.get("value")
         end
@@ -88,7 +88,7 @@ module Sphericon
         # @return a i_dictionary
         def get_field_deserializers
           {
-            "amount" => ->(n) { @backing_store.set("amount", n.get_number_value) },
+            "amount" => ->(n) { @backing_store.set("amount", n.get_string_value) },
             "creditClosesAt" => ->(n) { @backing_store.set("creditClosesAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
             "reportingCurrency" => ->(n) { @backing_store.set("reportingCurrency", n.get_object_value(->(pn) { Sphericon::Generated::Models::CurrencyCode.create_from_discriminator_value(pn) })) },
             "trackedMessages" => ->(n) { @backing_store.set("trackedMessages", n.get_number_value) },
@@ -102,7 +102,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
-          writer.write_number_value("amount", @backing_store.get("amount"))
+          writer.write_string_value("amount", @backing_store.get("amount"))
           writer.write_object_value("creditClosesAt", @backing_store.get("creditClosesAt"))
           writer.write_object_value("reportingCurrency", @backing_store.get("reportingCurrency"))
           writer.write_number_value("trackedMessages", @backing_store.get("trackedMessages"))

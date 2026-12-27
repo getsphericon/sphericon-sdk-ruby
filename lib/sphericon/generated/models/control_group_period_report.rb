@@ -78,7 +78,7 @@ module Sphericon
           @backing_store.set("restContacts", value)
         end
 
-        # Net revenue per Contact of the Orders' Movements in the period, in the minor unit of theReporting currency (cents for USD); Orders in another currency count nowhere
+        # Net revenue per Contact of the Orders' Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere
         def revenue_per_contact
           @backing_store.get("revenuePerContact")
         end

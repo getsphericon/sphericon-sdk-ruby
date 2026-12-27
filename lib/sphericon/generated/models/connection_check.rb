@@ -68,6 +68,15 @@ module Sphericon
           @backing_store.set("permissions", value)
         end
 
+        # What the Provider says of each sender of the account that it is asked about on its own, such as a WhatsApp business phone number (ADR 0403); absent where it asks about none. The check stores what it reads, as the hourly read does.
+        def senders
+          @backing_store.get("senders")
+        end
+
+        def senders=(value)
+          @backing_store.set("senders", value)
+        end
+
         # What the check found wrong with a setting, by code and property.
         def warnings
           @backing_store.get("warnings")
@@ -102,6 +111,7 @@ module Sphericon
             "features" => ->(n) { @backing_store.set("features", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ConnectionFeatureCheck.create_from_discriminator_value(pn) })) },
             "issue" => ->(n) { @backing_store.set("issue", n.get_enum_value(Sphericon::Generated::Models::ConnectionCheckIssue)) },
             "permissions" => ->(n) { @backing_store.set("permissions", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ConnectionPermissionCheck.create_from_discriminator_value(pn) })) },
+            "senders" => ->(n) { @backing_store.set("senders", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ConnectionSenderCheck.create_from_discriminator_value(pn) })) },
             "warnings" => ->(n) { @backing_store.set("warnings", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::SenderWarning.create_from_discriminator_value(pn) })) }
           }
         end
@@ -117,6 +127,7 @@ module Sphericon
           writer.write_collection_of_object_values("features", @backing_store.get("features"))
           writer.write_enum_value("issue", @backing_store.get("issue"))
           writer.write_collection_of_object_values("permissions", @backing_store.get("permissions"))
+          writer.write_collection_of_object_values("senders", @backing_store.get("senders"))
           writer.write_collection_of_object_values("warnings", @backing_store.get("warnings"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end

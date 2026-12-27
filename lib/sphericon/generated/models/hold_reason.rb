@@ -14,6 +14,7 @@ module Sphericon
         Provider_stopped: "provider_stopped",
         Provider_refused: "provider_refused",
         Settings_unusable: "settings_unusable",
+        Template_unavailable: "template_unavailable",
         High_bounces: "high_bounces",
         Content_refused: "content_refused"
       }.freeze

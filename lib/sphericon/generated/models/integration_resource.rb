@@ -150,6 +150,24 @@ module Sphericon
           @backing_store.set("revision", value)
         end
 
+        # Why the Provider holds this sender alone (ADR 0403): `provider_refused` for a blocked number or account of it, its payment, or a number not connected, until the Integration is saved again; null when nothing does. A refusal of the whole account is `connectionHold`.
+        def sender_hold
+          @backing_store.get("senderHold")
+        end
+
+        def sender_hold=(value)
+          @backing_store.set("senderHold", value)
+        end
+
+        # The messages a second the Provider takes through this sender, its own Provider limit under its Connection's (ADR 0403), as the Provider reports it; null when it reports none. Nobody sets it by hand.
+        def throughput_per_second
+          @backing_store.get("throughputPerSecond")
+        end
+
+        def throughput_per_second=(value)
+          @backing_store.set("throughputPerSecond", value)
+        end
+
         # Last update timestamp
         def updated_at
           @backing_store.get("updatedAt")
@@ -202,6 +220,8 @@ module Sphericon
             "name" => ->(n) { @backing_store.set("name", n.get_string_value) },
             "provider" => ->(n) { @backing_store.set("provider", n.get_string_value) },
             "revision" => ->(n) { @backing_store.set("revision", n.get_number_value) },
+            "senderHold" => ->(n) { @backing_store.set("senderHold", n.get_enum_value(Sphericon::Generated::Models::HoldReason)) },
+            "throughputPerSecond" => ->(n) { @backing_store.set("throughputPerSecond", n.get_object_value(->(pn) { Sphericon::Generated::Models::IntegrationResourceThroughputPerSecond.create_from_discriminator_value(pn) })) },
             "updatedAt" => ->(n) { @backing_store.set("updatedAt", n.get_date_time_value) },
             "warnings" => ->(n) { @backing_store.set("warnings", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::SenderWarning.create_from_discriminator_value(pn) })) }
           }
@@ -227,6 +247,8 @@ module Sphericon
           writer.write_string_value("name", @backing_store.get("name"))
           writer.write_string_value("provider", @backing_store.get("provider"))
           writer.write_number_value("revision", @backing_store.get("revision"))
+          writer.write_enum_value("senderHold", @backing_store.get("senderHold"))
+          writer.write_object_value("throughputPerSecond", @backing_store.get("throughputPerSecond"))
           writer.write_date_time_value("updatedAt", @backing_store.get("updatedAt"))
           writer.write_collection_of_object_values("warnings", @backing_store.get("warnings"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))

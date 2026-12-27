@@ -3,6 +3,8 @@
 require "microsoft_kiota_abstractions"
 require_relative "../../models/models"
 require_relative "./key_rotations/key_rotations_request_builder"
+require_relative "./whatsapp_templates/whatsapp_templates_request_builder"
+require_relative "./whatsapp_test_send/whatsapp_test_send_request_builder"
 
 module Sphericon
   module Generated
@@ -13,6 +15,16 @@ module Sphericon
           # The keyRotations property
           def key_rotations
             Sphericon::Generated::Integrations::Item::KeyRotations::KeyRotationsRequestBuilder.new(@path_parameters, @request_adapter)
+          end
+
+          # The whatsappTemplates property
+          def whatsapp_templates
+            Sphericon::Generated::Integrations::Item::WhatsappTemplates::WhatsappTemplatesRequestBuilder.new(@path_parameters, @request_adapter)
+          end
+
+          # The whatsappTestSend property
+          def whatsapp_test_send
+            Sphericon::Generated::Integrations::Item::WhatsappTestSend::WhatsappTestSendRequestBuilder.new(@path_parameters, @request_adapter)
           end
 
           # Instantiates a new WithIntegrationItemRequestBuilder and sets the default values.

@@ -14,7 +14,7 @@ module Sphericon
           # @param request_adapter The request adapter to use to execute the requests.
           # @return a void
           def initialize(path_parameters, request_adapter)
-            super(path_parameters, request_adapter, "{+baseurl}/analytics/overview{?from,interval,to}")
+            super(path_parameters, request_adapter, "{+baseurl}/analytics/overview{?from,interval,resultId,to}")
           end
 
           # Read how the Workspace did over a period and over as many days just before it: Contacts,revenue, and for each Channel what was sent, opened, clicked, lost and earned. Without dates itis the last 30 days, today included. Never add up or average a rate of two Channels, and tell`revenue`, all the sales, from `attributedRevenue`, the ones messages led to. To compare calendarmonths, ask once for all of them with `interval=month`. Needs the analytics:read scope.
@@ -62,8 +62,25 @@ module Sphericon
             # Adds `series`, the same figures by day (a period of at most 92 days), week or month. The first and the last may be cut by the period.
             attr_accessor :interval
 
+            # The Result `result` is of. Without it, the first of the list.
+            attr_accessor :result_id
+
             # The last Report day, included, at most 366 days from `from`. Not after today, and today without it.
             attr_accessor :to
+
+            # Maps the query parameters names to their encoded names for the URI template parsing.
+            # @param original_name The original query parameter name in the class.
+            # @return a string
+            def get_query_parameter(original_name)
+              raise StandardError, "original_name cannot be null" if original_name.nil?
+
+              case original_name
+              when "result_id"
+                "resultId"
+              else
+                original_name
+              end
+            end
           end
         end
       end

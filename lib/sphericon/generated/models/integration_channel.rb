@@ -6,8 +6,9 @@ module Sphericon
       # Delivery channel an integration belongs to
       IntegrationChannel = {
         Email: "email",
+        Telegram: "telegram",
         Sms: "sms",
-        Telegram: "telegram"
+        Whatsapp: "whatsapp"
       }.freeze
     end
   end

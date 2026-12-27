@@ -9,7 +9,8 @@ module Sphericon
         DeliveryCallbacks: "deliveryCallbacks",
         HookSetup: "hookSetup",
         TelegramBot: "telegramBot",
-        EmailSend: "emailSend"
+        EmailSend: "emailSend",
+        WhatsappSend: "whatsappSend"
       }.freeze
     end
   end

@@ -33,7 +33,7 @@ module Sphericon
           @backing_store.set("busiestDay", value)
         end
 
-        # When the send cap would have let the broadcast out in full (`send_cap`)
+        # About when the broadcast would have gone out in full (`send_cap`)
         def finishes_at
           @backing_store.get("finishesAt")
         end
@@ -42,7 +42,7 @@ module Sphericon
           @backing_store.set("finishesAt", value)
         end
 
-        # The messages per 24 hours the send cap lets out (`send_cap`)
+        # The messages per 24 hours the send cap lets broadcasts send (`send_cap`)
         def per_day
           @backing_store.get("perDay")
         end

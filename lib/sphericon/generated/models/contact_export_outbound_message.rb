@@ -204,6 +204,15 @@ module Sphericon
           @backing_store.set("providerMessageId", value)
         end
 
+        # When the person read the message (WhatsApp)
+        def read_at
+          @backing_store.get("readAt")
+        end
+
+        def read_at=(value)
+          @backing_store.set("readAt", value)
+        end
+
         # Sending domain
         def sending_domain
           @backing_store.get("sendingDomain")
@@ -343,6 +352,7 @@ module Sphericon
             "kind" => ->(n) { @backing_store.set("kind", n.get_string_value) },
             "openedAt" => ->(n) { @backing_store.set("openedAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
             "providerMessageId" => ->(n) { @backing_store.set("providerMessageId", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportOutboundMessageProviderMessageId.create_from_discriminator_value(pn) })) },
+            "readAt" => ->(n) { @backing_store.set("readAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
             "sendingDomain" => ->(n) { @backing_store.set("sendingDomain", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportOutboundMessageSendingDomain.create_from_discriminator_value(pn) })) },
             "sendingSource" => ->(n) { @backing_store.set("sendingSource", n.get_object_value(->(pn) { Sphericon::Generated::Models::SendingSource.create_from_discriminator_value(pn) })) },
             "sentAt" => ->(n) { @backing_store.set("sentAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
@@ -383,6 +393,7 @@ module Sphericon
           writer.write_string_value("kind", @backing_store.get("kind"))
           writer.write_object_value("openedAt", @backing_store.get("openedAt"))
           writer.write_object_value("providerMessageId", @backing_store.get("providerMessageId"))
+          writer.write_object_value("readAt", @backing_store.get("readAt"))
           writer.write_object_value("sendingDomain", @backing_store.get("sendingDomain"))
           writer.write_object_value("sendingSource", @backing_store.get("sendingSource"))
           writer.write_object_value("sentAt", @backing_store.get("sentAt"))

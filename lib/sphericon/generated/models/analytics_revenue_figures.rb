@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+      # The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
       class AnalyticsRevenueFigures
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
@@ -98,10 +98,10 @@ module Sphericon
         def get_field_deserializers
           {
             "attributedOrders" => ->(n) { @backing_store.set("attributedOrders", n.get_number_value) },
-            "attributedRevenue" => ->(n) { @backing_store.set("attributedRevenue", n.get_number_value) },
+            "attributedRevenue" => ->(n) { @backing_store.set("attributedRevenue", n.get_string_value) },
             "from" => ->(n) { @backing_store.set("from", n.get_string_value) },
             "orders" => ->(n) { @backing_store.set("orders", n.get_number_value) },
-            "revenue" => ->(n) { @backing_store.set("revenue", n.get_number_value) },
+            "revenue" => ->(n) { @backing_store.set("revenue", n.get_string_value) },
             "to" => ->(n) { @backing_store.set("to", n.get_string_value) }
           }
         end
@@ -113,10 +113,10 @@ module Sphericon
           raise StandardError, "writer cannot be null" if writer.nil?
 
           writer.write_number_value("attributedOrders", @backing_store.get("attributedOrders"))
-          writer.write_number_value("attributedRevenue", @backing_store.get("attributedRevenue"))
+          writer.write_string_value("attributedRevenue", @backing_store.get("attributedRevenue"))
           writer.write_string_value("from", @backing_store.get("from"))
           writer.write_number_value("orders", @backing_store.get("orders"))
-          writer.write_number_value("revenue", @backing_store.get("revenue"))
+          writer.write_string_value("revenue", @backing_store.get("revenue"))
           writer.write_string_value("to", @backing_store.get("to"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end

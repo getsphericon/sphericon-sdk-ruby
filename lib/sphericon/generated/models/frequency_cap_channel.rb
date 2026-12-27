@@ -6,8 +6,9 @@ module Sphericon
       # A Channel a Frequency cap counts marketing messages on (ADR 0137)
       FrequencyCapChannel = {
         Email: "email",
+        Telegram: "telegram",
         Sms: "sms",
-        Telegram: "telegram"
+        Whatsapp: "whatsapp"
       }.freeze
     end
   end

@@ -148,7 +148,10 @@ module Sphericon
         Tracking_domainDelete: "tracking_domain.delete",
         Webhook_endpointCreate: "webhook_endpoint.create",
         Webhook_endpointUpdate: "webhook_endpoint.update",
-        Webhook_endpointDelete: "webhook_endpoint.delete"
+        Webhook_endpointDelete: "webhook_endpoint.delete",
+        Workspace_resultCreate: "workspace_result.create",
+        Workspace_resultUpdate: "workspace_result.update",
+        Workspace_resultDelete: "workspace_result.delete"
       }.freeze
     end
   end

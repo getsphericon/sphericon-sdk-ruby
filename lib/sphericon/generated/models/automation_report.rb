@@ -41,6 +41,15 @@ module Sphericon
           @backing_store.set("enrollSteps", value)
         end
 
+        # The Result whose matcher is that of the goal of the live version, else of the draft, filterincluded; null when the goal is no Result
+        def goal_result_id
+          @backing_store.get("goalResultId")
+        end
+
+        def goal_result_id=(value)
+          @backing_store.set("goalResultId", value)
+        end
+
         # One entry per clicked link, most clicked first
         def links
           @backing_store.get("links")
@@ -149,6 +158,15 @@ module Sphericon
           @backing_store.set("waitUntilSteps", value)
         end
 
+        # Each Result after a click of any of the Automation's messages, over its whole historywhatever the period (ADR 0404), in the list's order; empty while the list is
+        def workspace_results
+          @backing_store.get("workspaceResults")
+        end
+
+        def workspace_results=(value)
+          @backing_store.set("workspaceResults", value)
+        end
+
         # Instantiates a new AutomationReport and sets the default values.
         # @return a void
         def initialize
@@ -171,6 +189,7 @@ module Sphericon
           {
             "channels" => ->(n) { @backing_store.set("channels", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationChannelFigures.create_from_discriminator_value(pn) })) },
             "enrollSteps" => ->(n) { @backing_store.set("enrollSteps", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationEnrollFigures.create_from_discriminator_value(pn) })) },
+            "goalResultId" => ->(n) { @backing_store.set("goalResultId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
             "links" => ->(n) { @backing_store.set("links", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::LinkClicks.create_from_discriminator_value(pn) })) },
             "notifySteps" => ->(n) { @backing_store.set("notifySteps", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationNotifyFigures.create_from_discriminator_value(pn) })) },
             "optOutSteps" => ->(n) { @backing_store.set("optOutSteps", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationOptOutFigures.create_from_discriminator_value(pn) })) },
@@ -182,7 +201,8 @@ module Sphericon
             "splits" => ->(n) { @backing_store.set("splits", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationSplitFigures.create_from_discriminator_value(pn) })) },
             "steps" => ->(n) { @backing_store.set("steps", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationStepFigures.create_from_discriminator_value(pn) })) },
             "versionSteps" => ->(n) { @backing_store.set("versionSteps", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationVersionStepFigures.create_from_discriminator_value(pn) })) },
-            "waitUntilSteps" => ->(n) { @backing_store.set("waitUntilSteps", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationWaitUntilFigures.create_from_discriminator_value(pn) })) }
+            "waitUntilSteps" => ->(n) { @backing_store.set("waitUntilSteps", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationWaitUntilFigures.create_from_discriminator_value(pn) })) },
+            "workspaceResults" => ->(n) { @backing_store.set("workspaceResults", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationWorkspaceResult.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -194,6 +214,7 @@ module Sphericon
 
           writer.write_collection_of_object_values("channels", @backing_store.get("channels"))
           writer.write_collection_of_object_values("enrollSteps", @backing_store.get("enrollSteps"))
+          writer.write_object_value("goalResultId", @backing_store.get("goalResultId"))
           writer.write_collection_of_object_values("links", @backing_store.get("links"))
           writer.write_collection_of_object_values("notifySteps", @backing_store.get("notifySteps"))
           writer.write_collection_of_object_values("optOutSteps", @backing_store.get("optOutSteps"))
@@ -206,6 +227,7 @@ module Sphericon
           writer.write_collection_of_object_values("steps", @backing_store.get("steps"))
           writer.write_collection_of_object_values("versionSteps", @backing_store.get("versionSteps"))
           writer.write_collection_of_object_values("waitUntilSteps", @backing_store.get("waitUntilSteps"))
+          writer.write_collection_of_object_values("workspaceResults", @backing_store.get("workspaceResults"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

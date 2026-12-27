@@ -6,8 +6,9 @@ module Sphericon
       # A Channel a Contact has a Channel state on
       ChannelStateChannel = {
         Email: "email",
+        Telegram: "telegram",
         Sms: "sms",
-        Telegram: "telegram"
+        Whatsapp: "whatsapp"
       }.freeze
     end
   end

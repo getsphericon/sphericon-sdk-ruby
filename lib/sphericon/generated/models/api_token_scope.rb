@@ -17,6 +17,8 @@ module Sphericon
         SegmentsWrite: "segments:write",
         TopicsRead: "topics:read",
         TopicsWrite: "topics:write",
+        ResultsRead: "results:read",
+        ResultsWrite: "results:write",
         BroadcastsRead: "broadcasts:read",
         BroadcastsWrite: "broadcasts:write",
         AutomationsRead: "automations:read",

@@ -7,7 +7,8 @@ module Sphericon
       BroadcastChannel = {
         Email: "email",
         Telegram: "telegram",
-        Sms: "sms"
+        Sms: "sms",
+        Whatsapp: "whatsapp"
       }.freeze
     end
   end

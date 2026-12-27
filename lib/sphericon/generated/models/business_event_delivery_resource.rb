@@ -12,7 +12,7 @@ module Sphericon
         include MicrosoftKiotaAbstractions::BackedModel
         include MicrosoftKiotaAbstractions::AdditionalDataHolder
 
-        # When a Member acknowledged this Conflict; only a conflicting delivery has it.
+        # When a Member acknowledged this Conflict or the deletion of its Connection settled it; only a conflicting delivery has it.
         def acknowledged_at
           @backing_store.get("acknowledgedAt")
         end

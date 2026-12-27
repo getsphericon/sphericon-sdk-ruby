@@ -20,7 +20,7 @@ module Sphericon
           @backing_store.set("AdditionalData", value)
         end
 
-        # Net revenue of those Orders, in the minor unit of the Reporting currency (cents for USD)
+        # Net revenue of those Orders
         def amount
           @backing_store.get("amount")
         end
@@ -70,7 +70,7 @@ module Sphericon
         # @return a i_dictionary
         def get_field_deserializers
           {
-            "amount" => ->(n) { @backing_store.set("amount", n.get_number_value) },
+            "amount" => ->(n) { @backing_store.set("amount", n.get_string_value) },
             "orders" => ->(n) { @backing_store.set("orders", n.get_number_value) },
             "reportingCurrency" => ->(n) { @backing_store.set("reportingCurrency", n.get_object_value(->(pn) { Sphericon::Generated::Models::CurrencyCode.create_from_discriminator_value(pn) })) }
           }
@@ -82,7 +82,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
-          writer.write_number_value("amount", @backing_store.get("amount"))
+          writer.write_string_value("amount", @backing_store.get("amount"))
           writer.write_number_value("orders", @backing_store.get("orders"))
           writer.write_object_value("reportingCurrency", @backing_store.get("reportingCurrency"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))

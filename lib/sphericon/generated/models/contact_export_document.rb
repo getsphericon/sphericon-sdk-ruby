@@ -104,6 +104,15 @@ module Sphericon
           @backing_store.set("visitors", value)
         end
 
+        # WhatsApp user ids of the contact's number
+        def whatsapp_user_ids
+          @backing_store.get("whatsappUserIds")
+        end
+
+        def whatsapp_user_ids=(value)
+          @backing_store.set("whatsappUserIds", value)
+        end
+
         # Instantiates a new ContactExportDocument and sets the default values.
         # @return a void
         def initialize
@@ -132,7 +141,8 @@ module Sphericon
             "suppressions" => ->(n) { @backing_store.set("suppressions", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportSuppression.create_from_discriminator_value(pn) })) },
             "tags" => ->(n) { @backing_store.set("tags", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportTag.create_from_discriminator_value(pn) })) },
             "unsubscribes" => ->(n) { @backing_store.set("unsubscribes", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportUnsubscribe.create_from_discriminator_value(pn) })) },
-            "visitors" => ->(n) { @backing_store.set("visitors", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportVisitor.create_from_discriminator_value(pn) })) }
+            "visitors" => ->(n) { @backing_store.set("visitors", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportVisitor.create_from_discriminator_value(pn) })) },
+            "whatsappUserIds" => ->(n) { @backing_store.set("whatsappUserIds", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportWhatsappUserId.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -151,6 +161,7 @@ module Sphericon
           writer.write_collection_of_object_values("tags", @backing_store.get("tags"))
           writer.write_collection_of_object_values("unsubscribes", @backing_store.get("unsubscribes"))
           writer.write_collection_of_object_values("visitors", @backing_store.get("visitors"))
+          writer.write_collection_of_object_values("whatsappUserIds", @backing_store.get("whatsappUserIds"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

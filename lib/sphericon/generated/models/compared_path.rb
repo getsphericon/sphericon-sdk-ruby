@@ -50,7 +50,7 @@ module Sphericon
           @backing_store.set("successes", value)
         end
 
-        # The figure's value over the samples: a rate in [0,1], or revenue per message in the minor unit of the Reporting currency
+        # The figure's value over the samples: a rate in [0,1], or revenue per message in the main unit of the Reporting currency (dollars for USD)
         def value
           @backing_store.get("value")
         end

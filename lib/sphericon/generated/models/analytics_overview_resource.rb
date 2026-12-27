@@ -69,6 +69,15 @@ module Sphericon
           @backing_store.set("previousPeriod", value)
         end
 
+        # The Result asked for by `resultId`, else the first of the list; null while the list is empty
+        def result
+          @backing_store.get("result")
+        end
+
+        def result=(value)
+          @backing_store.set("result", value)
+        end
+
         # Revenue of the whole Workspace
         def revenue
           @backing_store.get("revenue")
@@ -103,6 +112,7 @@ module Sphericon
             "contacts" => ->(n) { @backing_store.set("contacts", n.get_object_value(->(pn) { Sphericon::Generated::Models::AnalyticsContacts.create_from_discriminator_value(pn) })) },
             "period" => ->(n) { @backing_store.set("period", n.get_object_value(->(pn) { Sphericon::Generated::Models::AnalyticsDays.create_from_discriminator_value(pn) })) },
             "previousPeriod" => ->(n) { @backing_store.set("previousPeriod", n.get_object_value(->(pn) { Sphericon::Generated::Models::AnalyticsDays.create_from_discriminator_value(pn) })) },
+            "result" => ->(n) { @backing_store.set("result", n.get_object_value(->(pn) { Sphericon::Generated::Models::AnalyticsResult.create_from_discriminator_value(pn) })) },
             "revenue" => ->(n) { @backing_store.set("revenue", n.get_object_value(->(pn) { Sphericon::Generated::Models::AnalyticsRevenue.create_from_discriminator_value(pn) })) }
           }
         end
@@ -118,6 +128,7 @@ module Sphericon
           writer.write_object_value("contacts", @backing_store.get("contacts"))
           writer.write_object_value("period", @backing_store.get("period"))
           writer.write_object_value("previousPeriod", @backing_store.get("previousPeriod"))
+          writer.write_object_value("result", @backing_store.get("result"))
           writer.write_object_value("revenue", @backing_store.get("revenue"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end

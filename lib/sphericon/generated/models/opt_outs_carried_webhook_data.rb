@@ -60,7 +60,7 @@ module Sphericon
           @backing_store.set("observedAt", value)
         end
 
-        # The Contact's new number, on sms
+        # The Contact's new number, on sms and whatsapp
         def phone
           @backing_store.get("phone")
         end

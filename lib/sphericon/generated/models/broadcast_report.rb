@@ -176,6 +176,15 @@ module Sphericon
           @backing_store.set("pendingCount", value)
         end
 
+        # Messages the person read; null off WhatsApp. Read receipts can be off, so no read does not mean unread. It is no open.
+        def read_count
+          @backing_store.get("readCount")
+        end
+
+        def read_count=(value)
+          @backing_store.set("readCount", value)
+        end
+
         # Recipients the broadcast targets
         def recipients_total
           @backing_store.get("recipientsTotal")
@@ -183,6 +192,24 @@ module Sphericon
 
         def recipients_total=(value)
           @backing_store.set("recipientsTotal", value)
+        end
+
+        # Each Result after a click (ADR 0404)
+        def results
+          @backing_store.get("results")
+        end
+
+        def results=(value)
+          @backing_store.set("results", value)
+        end
+
+        # About when sending goes on, while broadcasts have used their part of a maximum per 24 hours (ADR 0406), the workspace's send cap or the provider limit; null while the broadcast waits for neither
+        def resumes_at
+          @backing_store.get("resumesAt")
+        end
+
+        def resumes_at=(value)
+          @backing_store.set("resumesAt", value)
         end
 
         # Orders credited to the broadcast and their net revenue (ADR 0064)
@@ -330,7 +357,10 @@ module Sphericon
             "openRate" => ->(n) { @backing_store.set("openRate", n.get_object_value(->(pn) { Sphericon::Generated::Models::OpenRate.create_from_discriminator_value(pn) })) },
             "openedCount" => ->(n) { @backing_store.set("openedCount", n.get_object_value(->(pn) { Sphericon::Generated::Models::OpenCount.create_from_discriminator_value(pn) })) },
             "pendingCount" => ->(n) { @backing_store.set("pendingCount", n.get_number_value) },
+            "readCount" => ->(n) { @backing_store.set("readCount", n.get_object_value(->(pn) { Sphericon::Generated::Models::BroadcastReportReadCount.create_from_discriminator_value(pn) })) },
             "recipientsTotal" => ->(n) { @backing_store.set("recipientsTotal", n.get_number_value) },
+            "results" => ->(n) { @backing_store.set("results", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::WorkspaceResultNamedFigure.create_from_discriminator_value(pn) })) },
+            "resumesAt" => ->(n) { @backing_store.set("resumesAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
             "revenue" => ->(n) { @backing_store.set("revenue", n.get_object_value(->(pn) { Sphericon::Generated::Models::MessageRevenue.create_from_discriminator_value(pn) })) },
             "revenuePerRecipient" => ->(n) { @backing_store.set("revenuePerRecipient", n.get_object_value(->(pn) { Sphericon::Generated::Models::RevenuePerRecipient.create_from_discriminator_value(pn) })) },
             "sendState" => ->(n) { @backing_store.set("sendState", n.get_enum_value(Sphericon::Generated::Models::BroadcastSendState)) },
@@ -369,7 +399,10 @@ module Sphericon
           writer.write_object_value("openRate", @backing_store.get("openRate"))
           writer.write_object_value("openedCount", @backing_store.get("openedCount"))
           writer.write_number_value("pendingCount", @backing_store.get("pendingCount"))
+          writer.write_object_value("readCount", @backing_store.get("readCount"))
           writer.write_number_value("recipientsTotal", @backing_store.get("recipientsTotal"))
+          writer.write_collection_of_object_values("results", @backing_store.get("results"))
+          writer.write_object_value("resumesAt", @backing_store.get("resumesAt"))
           writer.write_object_value("revenue", @backing_store.get("revenue"))
           writer.write_object_value("revenuePerRecipient", @backing_store.get("revenuePerRecipient"))
           writer.write_enum_value("sendState", @backing_store.get("sendState"))

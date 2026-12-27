@@ -8,6 +8,7 @@ require_relative "./data_exports/data_exports_request_builder"
 require_relative "./messages/messages_request_builder"
 require_relative "./tags/tags_request_builder"
 require_relative "./telegram_start_links/telegram_start_links_request_builder"
+require_relative "./whatsapp_start_links/whatsapp_start_links_request_builder"
 
 module Sphericon
   module Generated
@@ -43,6 +44,11 @@ module Sphericon
           # The telegramStartLinks property
           def telegram_start_links
             Sphericon::Generated::Contacts::Item::TelegramStartLinks::TelegramStartLinksRequestBuilder.new(@path_parameters, @request_adapter)
+          end
+
+          # The whatsappStartLinks property
+          def whatsapp_start_links
+            Sphericon::Generated::Contacts::Item::WhatsappStartLinks::WhatsappStartLinksRequestBuilder.new(@path_parameters, @request_adapter)
           end
 
           # Instantiates a new WithContactItemRequestBuilder and sets the default values.
