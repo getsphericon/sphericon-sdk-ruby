@@ -76,7 +76,7 @@ module Sphericon
           @backing_store.set("emailConsent", value)
         end
 
-        # The Engagement tracking consent the contact's Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-consents` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
+        # The Engagement tracking consent the contact's Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
         def engagement_tracking
           @backing_store.get("engagementTracking")
         end

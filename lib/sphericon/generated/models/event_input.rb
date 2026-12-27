@@ -31,7 +31,7 @@ module Sphericon
           @backing_store.set("clientEventId", value)
         end
 
-        # Email address associated with the event
+        # Email address of the person
         def email
           @backing_store.get("email")
         end
@@ -49,7 +49,7 @@ module Sphericon
           @backing_store.set("occurredAt", value)
         end
 
-        # Phone number associated with the event
+        # Phone number of the person, in the international form: `+14155550100`
         def phone
           @backing_store.get("phone")
         end
@@ -67,7 +67,7 @@ module Sphericon
           @backing_store.set("properties", value)
         end
 
-        # Canonical subject identifier
+        # Your own id of the person. An Event names its Contact by `subjectId`, `email` or `phone`, atleast one of them; with several, the first that names a Contact wins, in that order
         def subject_id
           @backing_store.get("subjectId")
         end
@@ -101,7 +101,7 @@ module Sphericon
             "occurredAt" => ->(n) { @backing_store.set("occurredAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
             "phone" => ->(n) { @backing_store.set("phone", n.get_object_value(->(pn) { Sphericon::Generated::Models::EventInputPhone.create_from_discriminator_value(pn) })) },
             "properties" => ->(n) { @backing_store.set("properties", n.get_object_value(->(pn) { Sphericon::Generated::Models::JsonObject.create_from_discriminator_value(pn) })) },
-            "subjectId" => ->(n) { @backing_store.set("subjectId", n.get_string_value) }
+            "subjectId" => ->(n) { @backing_store.set("subjectId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EventInputSubjectId.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -117,7 +117,7 @@ module Sphericon
           writer.write_object_value("occurredAt", @backing_store.get("occurredAt"))
           writer.write_object_value("phone", @backing_store.get("phone"))
           writer.write_object_value("properties", @backing_store.get("properties"))
-          writer.write_string_value("subjectId", @backing_store.get("subjectId"))
+          writer.write_object_value("subjectId", @backing_store.get("subjectId"))
         end
       end
     end

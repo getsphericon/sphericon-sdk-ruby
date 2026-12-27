@@ -27,6 +27,7 @@ require_relative "./engagement_tracking_refusals/engagement_tracking_refusals_re
 require_relative "./enrollments/enrollments_request_builder"
 require_relative "./events/events_request_builder"
 require_relative "./http_step_previews/http_step_previews_request_builder"
+require_relative "./images/images_request_builder"
 require_relative "./initial_tokens/initial_tokens_request_builder"
 require_relative "./integrations/integrations_request_builder"
 require_relative "./me/me_request_builder"
@@ -166,6 +167,11 @@ module Sphericon
       # The httpStepPreviews property
       def http_step_previews
         Sphericon::Generated::HttpStepPreviews::HttpStepPreviewsRequestBuilder.new(@path_parameters, @request_adapter)
+      end
+
+      # The images property
+      def images
+        Sphericon::Generated::Images::ImagesRequestBuilder.new(@path_parameters, @request_adapter)
       end
 
       # The initialTokens property

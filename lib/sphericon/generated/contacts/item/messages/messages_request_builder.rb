@@ -20,13 +20,13 @@ module Sphericon
 
             # List the messages of a Contact, newest first: what was sent, and what was skipped or failed andwhy. A message exists once a send was decided for the Contact. One missing here was neverdecided: the Contact was not in the Broadcast's audience, or the send still waits.
             # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
-            # @return a Fiber of contact_message_page
+            # @return a Fiber of message_page
             def get(request_configuration = nil)
               request_info = to_get_request_information(request_configuration)
               error_mapping = {}
               error_mapping["429"] = ->(pn) { Sphericon::Generated::Models::ProblemDetails.create_from_discriminator_value(pn) }
               error_mapping["XXX"] = ->(pn) { Sphericon::Generated::Models::ProblemDetails.create_from_discriminator_value(pn) }
-              @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::ContactMessagePage.create_from_discriminator_value(pn) }, error_mapping)
+              @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::MessagePage.create_from_discriminator_value(pn) }, error_mapping)
             end
 
             # List the messages of a Contact, newest first: what was sent, and what was skipped or failed andwhy. A message exists once a send was decided for the Contact. One missing here was neverdecided: the Contact was not in the Broadcast's audience, or the send still waits.

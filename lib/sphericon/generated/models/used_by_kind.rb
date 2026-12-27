@@ -11,7 +11,8 @@ module Sphericon
         SegmentErasure: "segmentErasure",
         Rule: "rule",
         Enrollment: "enrollment",
-        OnsiteForm: "onsiteForm"
+        OnsiteForm: "onsiteForm",
+        AdAudience: "adAudience"
       }.freeze
     end
   end

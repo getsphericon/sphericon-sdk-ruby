@@ -41,7 +41,7 @@ module Sphericon
           @backing_store.set("id", value)
         end
 
-        # What kind of use this is: a scheduled or sending `broadcast` or a published `onsiteForm` whose audience is in or outside the segment. No other kind is a use
+        # What kind of use this is: a scheduled or sending `broadcast`, a published `onsiteForm` whose audience is in or outside the segment, or an `adAudience` that keeps its people at an ad platform. No other kind is a use
         def kind
           @backing_store.get("kind")
         end
@@ -50,7 +50,7 @@ module Sphericon
           @backing_store.set("kind", value)
         end
 
-        # The name of the broadcast or on-site form
+        # The name of the broadcast or on-site form; for an ad audience, the name of its connection
         def name
           @backing_store.get("name")
         end
