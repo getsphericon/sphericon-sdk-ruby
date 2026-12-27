@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.0](https://github.com/getsphericon/sphericon-sdk-ruby/compare/v0.2.0...v0.3.0) (2026-12-27)
+
+
+### Features
+
+* generate from Sphericon v0.23.1 ([901899d](https://github.com/getsphericon/sphericon-sdk-ruby/commit/901899d3fc386a020c2e3222e09415f7150cc7a3))
+* generate from Sphericon v0.24.1 ([1110b18](https://github.com/getsphericon/sphericon-sdk-ruby/commit/1110b1813c518ffab8d6c2639a53c3a088ec939d))
+* generate from Sphericon v0.25.0 ([8541d8a](https://github.com/getsphericon/sphericon-sdk-ruby/commit/8541d8a0d84713e5f93d2306ea5fa990eb4d488a))
+
 ## [0.2.0](https://github.com/getsphericon/sphericon-sdk-ruby/compare/v0.1.0...v0.2.0) (2026-12-25)
 
 
