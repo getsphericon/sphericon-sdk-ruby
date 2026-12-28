@@ -7,6 +7,7 @@ module Sphericon
       ReviewWarningCode = {
         Content: "content",
         Send_cap: "send_cap",
+        Provider_limit: "provider_limit",
         Volume_jump: "volume_jump"
       }.freeze
     end

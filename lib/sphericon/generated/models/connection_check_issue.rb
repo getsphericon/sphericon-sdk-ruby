@@ -9,6 +9,7 @@ module Sphericon
         InvalidCredentials: "invalidCredentials",
         PermissionDenied: "permissionDenied",
         SetupRequired: "setupRequired",
+        RequestRefused: "requestRefused",
         TemporarilyUnavailable: "temporarilyUnavailable"
       }.freeze
     end

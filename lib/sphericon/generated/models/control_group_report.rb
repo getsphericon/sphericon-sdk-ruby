@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # The Control group report (ADR 0163): every period, the one that runs first, then the earlierones newest first. Credited revenue (ADR 0064) is a figure of its own and is not compared here:the comparison measures what the marketing adds beyond the Orders that would come anyway.
+      # The Control group report (ADR 0163): every period, the one that runs first, then the earlierones newest first. Credited revenue (ADR 0064) is a figure of its own and is not compared here:the comparison measures what the marketing adds beyond the Orders and Results that would comeanyway. No figure is called significant.
       class ControlGroupReport
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel

@@ -3,7 +3,7 @@
 module Sphericon
   module Generated
     module Models
-      # How an SMS sender's callbacks reach the Integration's hook (ADR 0308).
+      # How the callbacks of an SMS or a WhatsApp sender reach the Integration's hook (ADR 0308).
       CallbackSetup = {
         Registered: "registered",
         Manual: "manual",

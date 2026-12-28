@@ -77,6 +77,15 @@ module Sphericon
           @backing_store.set("version", value)
         end
 
+        # Every Result of the Workspace's list over the Split's paths, in the list's order; empty whilethe list is
+        def workspace_results
+          @backing_store.get("workspaceResults")
+        end
+
+        def workspace_results=(value)
+          @backing_store.set("workspaceResults", value)
+        end
+
         # Instantiates a new AutomationSplitFigures and sets the default values.
         # @return a void
         def initialize
@@ -102,7 +111,8 @@ module Sphericon
             "conversionWindowDays" => ->(n) { @backing_store.set("conversionWindowDays", n.get_number_value) },
             "paths" => ->(n) { @backing_store.set("paths", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationSplitPathFigures.create_from_discriminator_value(pn) })) },
             "stepId" => ->(n) { @backing_store.set("stepId", n.get_guid_value) },
-            "version" => ->(n) { @backing_store.set("version", n.get_number_value) }
+            "version" => ->(n) { @backing_store.set("version", n.get_number_value) },
+            "workspaceResults" => ->(n) { @backing_store.set("workspaceResults", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::AutomationSplitWorkspaceResult.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -118,6 +128,7 @@ module Sphericon
           writer.write_collection_of_object_values("paths", @backing_store.get("paths"))
           writer.write_guid_value("stepId", @backing_store.get("stepId"))
           writer.write_number_value("version", @backing_store.get("version"))
+          writer.write_collection_of_object_values("workspaceResults", @backing_store.get("workspaceResults"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # The data of `sms.received`
+      # The data of `sms.received`, a message from the person to the Workspace
       class SmsReceivedWebhookData
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel

@@ -23,7 +23,7 @@ module Sphericon
         # Stores model information.
         attr_accessor :backing_store
 
-        # How an SMS sender's callbacks reach the Integration's hook (ADR 0308).
+        # How the callbacks of an SMS or a WhatsApp sender reach the Integration's hook (ADR 0308).
         def setup
           @backing_store.get("setup")
         end

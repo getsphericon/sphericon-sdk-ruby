@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # One side of a comparison: a path, its counted samples, how many of them succeeded and thefigure's value over them
+      # One side of a comparison: a path, its counted samples, how many of them succeeded and thefigure's value over them. For a Result the samples are the counted enrollments and the successesthose with the Result
       class ComparedPath
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
@@ -41,7 +41,7 @@ module Sphericon
           @backing_store.set("pathId", value)
         end
 
-        # Samples that succeeded: conversions, clicked messages or credited orders
+        # Samples that succeeded: conversions, enrollments with the Result, clicked messages or creditedorders
         def successes
           @backing_store.get("successes")
         end

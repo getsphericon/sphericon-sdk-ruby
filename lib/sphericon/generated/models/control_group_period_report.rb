@@ -6,7 +6,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # One period of the Control group, from when it was set until it was reset or turned off (nullwhile it runs): the Contacts of each side and their Orders over the period, read from the OrderMovements and never stored. A Contact counts on its side from its creation, as long as it wascreated before the period ended.
+      # One period of the Control group, from when it was set until it was reset or turned off (nullwhile it runs): the Contacts of each side, their Orders over the period, read from the OrderMovements, and their Results, read from the Events; nothing of it is stored. A Contact counts on its side from its creation, as long as it wascreated before the period ended.
       class ControlGroupPeriodReport
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
@@ -78,6 +78,15 @@ module Sphericon
           @backing_store.set("restContacts", value)
         end
 
+        # Every Result of the Workspace's Results list, in the list's order; empty while the list is
+        def results
+          @backing_store.get("results")
+        end
+
+        def results=(value)
+          @backing_store.set("results", value)
+        end
+
         # Net revenue per Contact of the Orders' Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere
         def revenue_per_contact
           @backing_store.get("revenuePerContact")
@@ -131,6 +140,7 @@ module Sphericon
             "ordersPerContact" => ->(n) { @backing_store.set("ordersPerContact", n.get_object_value(->(pn) { Sphericon::Generated::Models::ControlGroupComparison.create_from_discriminator_value(pn) })) },
             "reportingCurrency" => ->(n) { @backing_store.set("reportingCurrency", n.get_object_value(->(pn) { Sphericon::Generated::Models::CurrencyCode.create_from_discriminator_value(pn) })) },
             "restContacts" => ->(n) { @backing_store.set("restContacts", n.get_number_value) },
+            "results" => ->(n) { @backing_store.set("results", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ControlGroupResultComparison.create_from_discriminator_value(pn) })) },
             "revenuePerContact" => ->(n) { @backing_store.set("revenuePerContact", n.get_object_value(->(pn) { Sphericon::Generated::Models::ControlGroupComparison.create_from_discriminator_value(pn) })) },
             "share" => ->(n) { @backing_store.set("share", n.get_number_value) },
             "startedAt" => ->(n) { @backing_store.set("startedAt", n.get_date_time_value) }
@@ -149,6 +159,7 @@ module Sphericon
           writer.write_object_value("ordersPerContact", @backing_store.get("ordersPerContact"))
           writer.write_object_value("reportingCurrency", @backing_store.get("reportingCurrency"))
           writer.write_number_value("restContacts", @backing_store.get("restContacts"))
+          writer.write_collection_of_object_values("results", @backing_store.get("results"))
           writer.write_object_value("revenuePerContact", @backing_store.get("revenuePerContact"))
           writer.write_number_value("share", @backing_store.get("share"))
           writer.write_date_time_value("startedAt", @backing_store.get("startedAt"))

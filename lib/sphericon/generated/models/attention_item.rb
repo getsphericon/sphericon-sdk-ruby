@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "date"
 require "microsoft_kiota_abstractions"
 
 module Sphericon
@@ -59,13 +60,22 @@ module Sphericon
           @backing_store.set("contentRefusals", value)
         end
 
-        # How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.
+        # How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` or `scheduledBroadcastOverProviderLimit` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.
         def count
           @backing_store.get("count")
         end
 
         def count=(value)
           @backing_store.set("count", value)
+        end
+
+        # When the limits are expected to have let the Broadcast out, set on a `scheduledBroadcastOverSendCap` and a `scheduledBroadcastOverProviderLimit` item only: the same estimate as the Broadcast's progress once it is sending.
+        def estimated_completion_at
+          @backing_store.get("estimatedCompletionAt")
+        end
+
+        def estimated_completion_at=(value)
+          @backing_store.set("estimatedCompletionAt", value)
         end
 
         # The reason a broadcast is held or an automation cannot send.
@@ -102,6 +112,15 @@ module Sphericon
 
         def object=(value)
           @backing_store.set("object", value)
+        end
+
+        # The Connection and what its Provider limit lets out, set on a `scheduledBroadcastOverProviderLimit` item only.
+        def provider_limit
+          @backing_store.get("providerLimit")
+        end
+
+        def provider_limit=(value)
+          @backing_store.set("providerLimit", value)
         end
 
         # What happens to sending now; the list orders items by it, most urgent first. A closed set:`blocked` (some mail does not go out at all), `degraded` (mail goes out later, in part or atrisk) and `notice` (sending is not hurt now: something failed or switched itself off).
@@ -192,10 +211,12 @@ module Sphericon
             "bounces" => ->(n) { @backing_store.set("bounces", n.get_object_value(->(pn) { Sphericon::Generated::Models::AttentionBounces.create_from_discriminator_value(pn) })) },
             "contentRefusals" => ->(n) { @backing_store.set("contentRefusals", n.get_object_value(->(pn) { Sphericon::Generated::Models::AttentionContentRefusals.create_from_discriminator_value(pn) })) },
             "count" => ->(n) { @backing_store.set("count", n.get_number_value) },
+            "estimatedCompletionAt" => ->(n) { @backing_store.set("estimatedCompletionAt", n.get_date_time_value) },
             "holdReason" => ->(n) { @backing_store.set("holdReason", n.get_enum_value(Sphericon::Generated::Models::HoldReason)) },
             "kind" => ->(n) { @backing_store.set("kind", n.get_enum_value(Sphericon::Generated::Models::AttentionKind)) },
             "mailboxProvider" => ->(n) { @backing_store.set("mailboxProvider", n.get_enum_value(Sphericon::Generated::Models::MailboxProvider)) },
             "object" => ->(n) { @backing_store.set("object", n.get_object_value(->(pn) { Sphericon::Generated::Models::AttentionObject.create_from_discriminator_value(pn) })) },
+            "providerLimit" => ->(n) { @backing_store.set("providerLimit", n.get_object_value(->(pn) { Sphericon::Generated::Models::AttentionProviderLimit.create_from_discriminator_value(pn) })) },
             "severity" => ->(n) { @backing_store.set("severity", n.get_enum_value(Sphericon::Generated::Models::AttentionSeverity)) },
             "since" => ->(n) { @backing_store.set("since", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
             "statusCode" => ->(n) { @backing_store.set("statusCode", n.get_object_value(->(pn) { Sphericon::Generated::Models::AttentionItemStatusCode.create_from_discriminator_value(pn) })) },
@@ -217,10 +238,12 @@ module Sphericon
           writer.write_object_value("bounces", @backing_store.get("bounces"))
           writer.write_object_value("contentRefusals", @backing_store.get("contentRefusals"))
           writer.write_number_value("count", @backing_store.get("count"))
+          writer.write_date_time_value("estimatedCompletionAt", @backing_store.get("estimatedCompletionAt"))
           writer.write_enum_value("holdReason", @backing_store.get("holdReason"))
           writer.write_enum_value("kind", @backing_store.get("kind"))
           writer.write_enum_value("mailboxProvider", @backing_store.get("mailboxProvider"))
           writer.write_object_value("object", @backing_store.get("object"))
+          writer.write_object_value("providerLimit", @backing_store.get("providerLimit"))
           writer.write_enum_value("severity", @backing_store.get("severity"))
           writer.write_object_value("since", @backing_store.get("since"))
           writer.write_object_value("statusCode", @backing_store.get("statusCode"))

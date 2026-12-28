@@ -15,7 +15,7 @@ module Sphericon
             # @param request_adapter The request adapter to use to execute the requests.
             # @return a void
             def initialize(path_parameters, request_adapter)
-              super(path_parameters, request_adapter, "{+baseurl}/sms-broadcasts/{broadcastId}/review")
+              super(path_parameters, request_adapter, "{+baseurl}/sms-broadcasts/{broadcastId}/review{?at}")
             end
 
             # Read what scheduling the broadcast would approve (ADR 0132, ADR 0272): every author of a change to it since it was last scheduled or sent, the revision that was read on, the `recipients` it would take now (absent while no audience is chosen) and every reason Schedule would refuse it in `refusals`, each with the code Schedule refuses with and the field at fault. A broadcast that cannot be sent is still answered with 200; only an unknown broadcast is a 404. Not send-class: over MCP no mcp:send.
@@ -36,6 +36,7 @@ module Sphericon
               request_info = MicrosoftKiotaAbstractions::RequestInformation.new
               unless request_configuration.nil?
                 request_info.add_headers_from_raw_object(request_configuration.headers)
+                request_info.set_query_string_parameters_from_raw_object(request_configuration.query_parameters)
                 request_info.add_request_options(request_configuration.options)
               end
               request_info.url_template = @url_template
@@ -52,6 +53,12 @@ module Sphericon
               raise StandardError, "raw_url cannot be null" if raw_url.nil?
 
               ReviewRequestBuilder.new(raw_url, @request_adapter)
+            end
+
+            # Read what scheduling the broadcast would approve (ADR 0132, ADR 0272): every author of a change to it since it was last scheduled or sent, the revision that was read on, the `recipients` it would take now (absent while no audience is chosen) and every reason Schedule would refuse it in `refusals`, each with the code Schedule refuses with and the field at fault. A broadcast that cannot be sent is still answered with 200; only an unknown broadcast is a 404. Not send-class: over MCP no mcp:send.
+            class ReviewRequestBuilderGetQueryParameters
+              # The instant the broadcast is planned to start at: the Send cap and the Provider limit are judged at it, and the scheduled broadcasts that start earlier count. Absent judges a draft now and a scheduled broadcast at its own time; a time in the past counts as now. A local-time schedule starts when its date and time come at the offset +14:00
+              attr_accessor :at
             end
           end
         end

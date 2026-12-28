@@ -51,7 +51,7 @@ module Sphericon
           @backing_store.set("deferredUntil", value)
         end
 
-        # Why the send would be held: its Sending setup is not ready.
+        # Why the send would be held: its Sending setup is not ready, or its WhatsApp template cannot be sent.
         def hold_reason
           @backing_store.get("holdReason")
         end
@@ -123,6 +123,15 @@ module Sphericon
           @backing_store.set("verdict", value)
         end
 
+        # The WhatsApp template message a send Step would send: the values rendered for the Contact. Meta keeps the template's text, which the Integration's template list reads.
+        def whatsapp
+          @backing_store.get("whatsapp")
+        end
+
+        def whatsapp=(value)
+          @backing_store.set("whatsapp", value)
+        end
+
         # Instantiates a new PathPreviewSend and sets the default values.
         # @return a void
         def initialize
@@ -153,7 +162,8 @@ module Sphericon
             "skippedReason" => ->(n) { @backing_store.set("skippedReason", n.get_enum_value(Sphericon::Generated::Models::SkippedReason)) },
             "subject" => ->(n) { @backing_store.set("subject", n.get_string_value) },
             "text" => ->(n) { @backing_store.set("text", n.get_string_value) },
-            "verdict" => ->(n) { @backing_store.set("verdict", n.get_enum_value(Sphericon::Generated::Models::PreviewSendVerdict)) }
+            "verdict" => ->(n) { @backing_store.set("verdict", n.get_enum_value(Sphericon::Generated::Models::PreviewSendVerdict)) },
+            "whatsapp" => ->(n) { @backing_store.set("whatsapp", n.get_object_value(->(pn) { Sphericon::Generated::Models::PathPreviewWhatsApp.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -174,6 +184,7 @@ module Sphericon
           writer.write_string_value("subject", @backing_store.get("subject"))
           writer.write_string_value("text", @backing_store.get("text"))
           writer.write_enum_value("verdict", @backing_store.get("verdict"))
+          writer.write_object_value("whatsapp", @backing_store.get("whatsapp"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

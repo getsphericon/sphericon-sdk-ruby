@@ -19,6 +19,7 @@ module Sphericon
         SendCapSpent: "sendCapSpent",
         ProviderLimitSpent: "providerLimitSpent",
         ScheduledBroadcastOverSendCap: "scheduledBroadcastOverSendCap",
+        ScheduledBroadcastOverProviderLimit: "scheduledBroadcastOverProviderLimit",
         ConnectionProviderProbation: "connectionProviderProbation",
         ConnectionProviderSandbox: "connectionProviderSandbox",
         EnrollmentsFailed: "enrollmentsFailed",

@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # The data of `telegram.received`
+      # The data of `telegram.received`, a message from the person to the Workspace
       class TelegramReceivedWebhookData
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel

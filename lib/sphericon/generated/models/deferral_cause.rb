@@ -8,6 +8,7 @@ module Sphericon
         Provider_limit: "provider_limit",
         Send_cap: "send_cap",
         Provider: "provider",
+        Provider_not_answering: "provider_not_answering",
         Sending_window: "sending_window",
         Frequency_cap: "frequency_cap"
       }.freeze

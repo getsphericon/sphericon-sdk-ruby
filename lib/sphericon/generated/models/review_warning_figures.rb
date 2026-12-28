@@ -33,7 +33,16 @@ module Sphericon
           @backing_store.set("busiestDay", value)
         end
 
-        # About when the broadcast would have gone out in full (`send_cap`)
+        # The Connection whose Provider limit it is (`provider_limit`)
+        def connection
+          @backing_store.get("connection")
+        end
+
+        def connection=(value)
+          @backing_store.set("connection", value)
+        end
+
+        # About when the broadcast would have gone out in full (`send_cap`, `provider_limit`)
         def finishes_at
           @backing_store.get("finishesAt")
         end
@@ -42,7 +51,7 @@ module Sphericon
           @backing_store.set("finishesAt", value)
         end
 
-        # The messages per 24 hours the send cap lets broadcasts send (`send_cap`)
+        # The messages per 24 hours the send cap or the Provider limit lets broadcasts send (`send_cap`, `provider_limit`)
         def per_day
           @backing_store.get("perDay")
         end
@@ -51,7 +60,7 @@ module Sphericon
           @backing_store.set("perDay", value)
         end
 
-        # The recipients the broadcast would take now (`send_cap`, `volume_jump`)
+        # The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)
         def recipients
           @backing_store.get("recipients")
         end
@@ -90,6 +99,7 @@ module Sphericon
         def get_field_deserializers
           {
             "busiestDay" => ->(n) { @backing_store.set("busiestDay", n.get_number_value) },
+            "connection" => ->(n) { @backing_store.set("connection", n.get_object_value(->(pn) { Sphericon::Generated::Models::ReviewWarningConnection.create_from_discriminator_value(pn) })) },
             "finishesAt" => ->(n) { @backing_store.set("finishesAt", n.get_date_time_value) },
             "perDay" => ->(n) { @backing_store.set("perDay", n.get_number_value) },
             "recipients" => ->(n) { @backing_store.set("recipients", n.get_number_value) },
@@ -104,6 +114,7 @@ module Sphericon
           raise StandardError, "writer cannot be null" if writer.nil?
 
           writer.write_number_value("busiestDay", @backing_store.get("busiestDay"))
+          writer.write_object_value("connection", @backing_store.get("connection"))
           writer.write_date_time_value("finishesAt", @backing_store.get("finishesAt"))
           writer.write_number_value("perDay", @backing_store.get("perDay"))
           writer.write_number_value("recipients", @backing_store.get("recipients"))
