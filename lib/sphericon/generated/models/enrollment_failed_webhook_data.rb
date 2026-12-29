@@ -67,7 +67,7 @@ module Sphericon
           @backing_store.set("enrollmentId", value)
         end
 
-        # Why an Enrollment failed. A closed set: `invalid_body` (an HTTP step's body did not renderto valid JSON), `timeout` (no answer in time), `blocked_address` (the URL names an addressthis instance does not permit), `http_status` (a non-2xx answer, see `status`) and`network` (any other transport failure) and `execution` (another Step execution failure).
+        # Why an Enrollment failed. A closed set: `invalid_body` (an HTTP step's body did not renderto valid JSON), `execution` (another Step execution failure) and the kinds of a failed call,as WebhookErrorKind names them (`status` goes with `http_status`).
         def failure_kind
           @backing_store.get("failureKind")
         end

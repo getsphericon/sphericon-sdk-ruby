@@ -10,7 +10,7 @@ module Sphericon
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
 
-        # Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Defaults to false.
+        # Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Send batches of history one after another,each when the last one is answered: by default one runs at a time in a Workspace. Defaults to false.
         def backfill
           @backing_store.get("backfill")
         end

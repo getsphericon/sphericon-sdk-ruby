@@ -10,6 +10,15 @@ module Sphericon
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
 
+        # Sample properties of the awaited Event by Wait for event name, read by the Steps after a wait onan Event assumed `arrived`, as an Event of the first action it awaits.
+        def awaited_samples
+          @backing_store.get("awaitedSamples")
+        end
+
+        def awaited_samples=(value)
+          @backing_store.set("awaitedSamples", value)
+        end
+
         # Stores model information.
         attr_accessor :backing_store
 
@@ -77,6 +86,7 @@ module Sphericon
         # @return a i_dictionary
         def get_field_deserializers
           {
+            "awaitedSamples" => ->(n) { @backing_store.set("awaitedSamples", n.get_object_value(->(pn) { Sphericon::Generated::Models::PreviewAwaitedSamples.create_from_discriminator_value(pn) })) },
             "contactId" => ->(n) { @backing_store.set("contactId", n.get_string_value) },
             "eventProperties" => ->(n) { @backing_store.set("eventProperties", n.get_object_value(->(pn) { Sphericon::Generated::Models::JsonObject.create_from_discriminator_value(pn) })) },
             "httpSamples" => ->(n) { @backing_store.set("httpSamples", n.get_object_value(->(pn) { Sphericon::Generated::Models::PreviewHttpSamples.create_from_discriminator_value(pn) })) },
@@ -91,6 +101,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
+          writer.write_object_value("awaitedSamples", @backing_store.get("awaitedSamples"))
           writer.write_string_value("contactId", @backing_store.get("contactId"))
           writer.write_object_value("eventProperties", @backing_store.get("eventProperties"))
           writer.write_object_value("httpSamples", @backing_store.get("httpSamples"))

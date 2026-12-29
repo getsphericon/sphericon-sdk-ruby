@@ -22,6 +22,7 @@ module Sphericon
         ScheduledBroadcastOverProviderLimit: "scheduledBroadcastOverProviderLimit",
         ConnectionProviderProbation: "connectionProviderProbation",
         ConnectionProviderSandbox: "connectionProviderSandbox",
+        ConnectionProviderSilent: "connectionProviderSilent",
         EnrollmentsFailed: "enrollmentsFailed",
         BroadcastFailed: "broadcastFailed",
         WebhookDisabled: "webhookDisabled",

@@ -32,6 +32,7 @@ require_relative "./initial_tokens/initial_tokens_request_builder"
 require_relative "./integrations/integrations_request_builder"
 require_relative "./me/me_request_builder"
 require_relative "./messages/messages_request_builder"
+require_relative "./organizations/organizations_request_builder"
 require_relative "./preference_links/preference_links_request_builder"
 require_relative "./privacy_data_exports/privacy_data_exports_request_builder"
 require_relative "./privacy_erasures/privacy_erasures_request_builder"
@@ -194,6 +195,11 @@ module Sphericon
       # The messages property
       def messages
         Sphericon::Generated::Messages::MessagesRequestBuilder.new(@path_parameters, @request_adapter)
+      end
+
+      # The organizations property
+      def organizations
+        Sphericon::Generated::Organizations::OrganizationsRequestBuilder.new(@path_parameters, @request_adapter)
       end
 
       # The preferenceLinks property

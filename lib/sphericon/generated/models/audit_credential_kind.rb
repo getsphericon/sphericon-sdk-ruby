@@ -8,7 +8,8 @@ module Sphericon
         Session: "session",
         Personal_token: "personal_token",
         Agent_connection: "agent_connection",
-        Api_token: "api_token"
+        Api_token: "api_token",
+        Organization_token: "organization_token"
       }.freeze
     end
   end

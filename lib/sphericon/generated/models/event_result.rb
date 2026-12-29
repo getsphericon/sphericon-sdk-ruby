@@ -50,6 +50,15 @@ module Sphericon
           @backing_store.set("status", value)
         end
 
+        # Traits of the Event worth a look; absent when there are none or the Event failed
+        def warnings
+          @backing_store.get("warnings")
+        end
+
+        def warnings=(value)
+          @backing_store.set("warnings", value)
+        end
+
         # Instantiates a new EventResult and sets the default values.
         # @return a void
         def initialize
@@ -72,7 +81,8 @@ module Sphericon
           {
             "error" => ->(n) { @backing_store.set("error", n.get_object_value(->(pn) { Sphericon::Generated::Models::ProblemDetails.create_from_discriminator_value(pn) })) },
             "index" => ->(n) { @backing_store.set("index", n.get_number_value) },
-            "status" => ->(n) { @backing_store.set("status", n.get_enum_value(Sphericon::Generated::Models::EventResultStatus)) }
+            "status" => ->(n) { @backing_store.set("status", n.get_enum_value(Sphericon::Generated::Models::EventResultStatus)) },
+            "warnings" => ->(n) { @backing_store.set("warnings", n.get_collection_of_enum_values(Sphericon::Generated::Models::EventWarning)) }
           }
         end
 
@@ -85,6 +95,7 @@ module Sphericon
           writer.write_object_value("error", @backing_store.get("error"))
           writer.write_number_value("index", @backing_store.get("index"))
           writer.write_enum_value("status", @backing_store.get("status"))
+          writer.write_collection_of_enum_values("warnings", @backing_store.get("warnings"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

@@ -5,6 +5,10 @@ module Sphericon
     module Models
       # What an Audit entry says was done, as `<entity>.<verb>`: an action the server records on itsown, or the create, update or delete of an audited object
       AuditAction = {
+        Ad_audienceEnable: "ad_audience.enable",
+        Ad_audienceTake_version: "ad_audience.take_version",
+        Ad_audienceTurn_off: "ad_audience.turn_off",
+        Ad_audienceLeave: "ad_audience.leave",
         Api_tokenBootstrap: "api_token.bootstrap",
         ConnectionConfigure: "connection.configure",
         ConnectionSetup_failed: "connection.setup_failed",
@@ -18,6 +22,7 @@ module Sphericon
         MembershipUpdate: "membership.update",
         MembershipDeactivate: "membership.deactivate",
         MembershipReactivate: "membership.reactivate",
+        MembershipTake_ownership: "membership.take_ownership",
         MembershipDelete: "membership.delete",
         MembershipDomain_join: "membership.domain_join",
         MembershipLink_join: "membership.link_join",
