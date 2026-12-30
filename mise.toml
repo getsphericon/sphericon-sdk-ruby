@@ -1,11 +1,13 @@
 min_version = "2026.12.19"
 
 [tools]
+arbitre = "3.2.0"
 ruby = "4.1.0"
 
 [tasks.test]
-description = "Build the package and run the tests"
+description = "Check the workflows, build the package and run the tests"
 run = [
+  "arbitre",
   "bundle install",
   "bundle exec ruby -Ilib test/client.rb",
   "mkdir -p tmp",
