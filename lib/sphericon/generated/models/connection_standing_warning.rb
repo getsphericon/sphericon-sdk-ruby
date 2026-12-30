@@ -8,7 +8,8 @@ module Sphericon
         ProviderQuotaUnavailable: "providerQuotaUnavailable",
         ProviderStopped: "providerStopped",
         ProviderProbation: "providerProbation",
-        ProviderSandbox: "providerSandbox"
+        ProviderSandbox: "providerSandbox",
+        ProviderSilent: "providerSilent"
       }.freeze
     end
   end

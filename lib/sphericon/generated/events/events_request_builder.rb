@@ -37,10 +37,10 @@ module Sphericon
         # @param request_adapter The request adapter to use to execute the requests.
         # @return a void
         def initialize(path_parameters, request_adapter)
-          super(path_parameters, request_adapter, "{+baseurl}/events{?action,automationId,broadcastId,contactId,createdAfter,createdBefore,includeMachine,page,pageSize}")
+          super(path_parameters, request_adapter, "{+baseurl}/events{?action,automationId,broadcastId,contactId,includeMachine,occurredAfter,occurredBefore,page,pageSize}")
         end
 
-        # List the Workspace's Events, the last recorded first: a customer's own and the System events,such as a message opened or a Contact created. A row says what happened, to which Contact andwhen; read the Event for its properties.
+        # List the Workspace's Events, the newest first by `occurredAt` (and by id among those of one moment): a customer's own and the System events,such as a message opened or a Contact created. A row says what happened, to which Contact andwhen; read the Event for its properties.
         # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
         # @return a Fiber of event_page
         def get(request_configuration = nil)
@@ -51,7 +51,7 @@ module Sphericon
           @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::EventPage.create_from_discriminator_value(pn) }, error_mapping)
         end
 
-        # Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`. Such an Event is `accepted` with the warning`contact_not_found`.A repeat of an accepted order fact (see `clientEventId`) that agrees with it records nothing. Onethat differs is refused, and the `detail` names what differs: a repeated `Order Completed` withanother `occurredAt` is a conflict, not a duplicate. An order is corrected by a new`Order Updated`.By default a Workspace runs one batch with `backfill: true` at a time, of this operation and of`POST /contacts/batch` together. A second one is answered `429` with the code`backfill_in_progress` and `Retry-After`, and nothing of it is recorded: send batches of historyone after another.The time of a request is limited, so the answer may come before every Event is done: an Event leftis `failed` with the code `not_processed`, and the response has `Retry-After`. Send those Eventsagain. A request you gave up on may still have been recorded, so send it again in full, with thesame `clientEventId`s.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
+        # Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`. Such an Event is `accepted` with the warning`contact_not_found`.A repeat of an accepted order fact (see `clientEventId`) that agrees with it records nothing. Onethat differs is refused, and the `detail` names what differs: a repeated `Order Completed` withanother `occurredAt` is a conflict, not a duplicate. A new `Order Updated` corrects the purchaseamount and the lines of an Order. It does not change its currency, the time of an accepted fact,an accepted refund or a cancellation.By default a Workspace runs one batch with `backfill: true` at a time, of this operation and of`POST /contacts/batch` together. A second one is answered `429` with the code`backfill_in_progress` and `Retry-After`, and nothing of it is recorded: send batches of historyone after another.The time of a request is limited, so the answer may come before every Event is done: an Event leftis `failed` with the code `not_processed`, and the response has `Retry-After`. Send those Eventsagain. A request you gave up on may still have been recorded, so send it again in full, with thesame `clientEventId`s.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
         # @param body Request body for recording events
         # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
         # @return a Fiber of record_events_result
@@ -65,7 +65,7 @@ module Sphericon
           @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::RecordEventsResult.create_from_discriminator_value(pn) }, error_mapping)
         end
 
-        # List the Workspace's Events, the last recorded first: a customer's own and the System events,such as a message opened or a Contact created. A row says what happened, to which Contact andwhen; read the Event for its properties.
+        # List the Workspace's Events, the newest first by `occurredAt` (and by id among those of one moment): a customer's own and the System events,such as a message opened or a Contact created. A row says what happened, to which Contact andwhen; read the Event for its properties.
         # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
         # @return a request_information
         def to_get_request_information(request_configuration = nil)
@@ -82,7 +82,7 @@ module Sphericon
           request_info
         end
 
-        # Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`. Such an Event is `accepted` with the warning`contact_not_found`.A repeat of an accepted order fact (see `clientEventId`) that agrees with it records nothing. Onethat differs is refused, and the `detail` names what differs: a repeated `Order Completed` withanother `occurredAt` is a conflict, not a duplicate. An order is corrected by a new`Order Updated`.By default a Workspace runs one batch with `backfill: true` at a time, of this operation and of`POST /contacts/batch` together. A second one is answered `429` with the code`backfill_in_progress` and `Retry-After`, and nothing of it is recorded: send batches of historyone after another.The time of a request is limited, so the answer may come before every Event is done: an Event leftis `failed` with the code `not_processed`, and the response has `Retry-After`. Send those Eventsagain. A request you gave up on may still have been recorded, so send it again in full, with thesame `clientEventId`s.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
+        # Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`. Such an Event is `accepted` with the warning`contact_not_found`.A repeat of an accepted order fact (see `clientEventId`) that agrees with it records nothing. Onethat differs is refused, and the `detail` names what differs: a repeated `Order Completed` withanother `occurredAt` is a conflict, not a duplicate. A new `Order Updated` corrects the purchaseamount and the lines of an Order. It does not change its currency, the time of an accepted fact,an accepted refund or a cancellation.By default a Workspace runs one batch with `backfill: true` at a time, of this operation and of`POST /contacts/batch` together. A second one is answered `429` with the code`backfill_in_progress` and `Retry-After`, and nothing of it is recorded: send batches of historyone after another.The time of a request is limited, so the answer may come before every Event is done: an Event leftis `failed` with the code `not_processed`, and the response has `Retry-After`. Send those Eventsagain. A request you gave up on may still have been recorded, so send it again in full, with thesame `clientEventId`s.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
         # @param body Request body for recording events
         # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
         # @return a request_information
@@ -111,7 +111,7 @@ module Sphericon
           EventsRequestBuilder.new(raw_url, @request_adapter)
         end
 
-        # List the Workspace's Events, the last recorded first: a customer's own and the System events,such as a message opened or a Contact created. A row says what happened, to which Contact andwhen; read the Event for its properties.
+        # List the Workspace's Events, the newest first by `occurredAt` (and by id among those of one moment): a customer's own and the System events,such as a message opened or a Contact created. A row says what happened, to which Contact andwhen; read the Event for its properties.
         class EventsRequestBuilderGetQueryParameters
           # Only the Events of this action
           attr_accessor :action
@@ -125,14 +125,14 @@ module Sphericon
           # Only the Events linked to this Contact
           attr_accessor :contact_id
 
-          # Only the Events recorded at or after this time (`createdAt`, not when they happened)
-          attr_accessor :created_after
-
-          # Only the Events recorded strictly before this time (`createdAt`, not when they happened)
-          attr_accessor :created_before
-
           # true lists the opens and clicks made by software too; the default leaves them out
           attr_accessor :include_machine
+
+          # Only the Events that happened at or after this time (`occurredAt`, not when they were recorded):an Event loaded as history is found at the time it happened. To follow new Events, use Webhookendpoints rather than this filter; history is not delivered to them.
+          attr_accessor :occurred_after
+
+          # Only the Events that happened strictly before this time (`occurredAt`, not when they wererecorded): an Event loaded as history is found at the time it happened. To follow new Events, useWebhook endpoints rather than this filter; history is not delivered to them.
+          attr_accessor :occurred_before
 
           # From 1; a page past the last one is empty
           attr_accessor :page
@@ -153,12 +153,12 @@ module Sphericon
               "broadcastId"
             when "contact_id"
               "contactId"
-            when "created_after"
-              "createdAfter"
-            when "created_before"
-              "createdBefore"
             when "include_machine"
               "includeMachine"
+            when "occurred_after"
+              "occurredAfter"
+            when "occurred_before"
+              "occurredBefore"
             when "page_size"
               "pageSize"
             else

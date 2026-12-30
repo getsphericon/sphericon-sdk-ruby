@@ -33,6 +33,15 @@ module Sphericon
           @backing_store.set("kind", value)
         end
 
+        # The names of what the claim of a person left out, never their values; only an accepted operation that left something out has them.
+        def left_out
+          @backing_store.get("leftOut")
+        end
+
+        def left_out=(value)
+          @backing_store.set("leftOut", value)
+        end
+
         # The outcome property
         def outcome
           @backing_store.get("outcome")
@@ -81,6 +90,7 @@ module Sphericon
         def get_field_deserializers
           {
             "kind" => ->(n) { @backing_store.set("kind", n.get_enum_value(Sphericon::Generated::Models::BusinessOperationKind)) },
+            "leftOut" => ->(n) { @backing_store.set("leftOut", n.get_collection_of_enum_values(Sphericon::Generated::Models::BusinessOperationLeftOut)) },
             "outcome" => ->(n) { @backing_store.set("outcome", n.get_enum_value(Sphericon::Generated::Models::BusinessOperationOutcome)) },
             "propertiesAsOf" => ->(n) { @backing_store.set("propertiesAsOf", n.get_date_time_value) },
             "reason" => ->(n) { @backing_store.set("reason", n.get_string_value) }
@@ -94,6 +104,7 @@ module Sphericon
           raise StandardError, "writer cannot be null" if writer.nil?
 
           writer.write_enum_value("kind", @backing_store.get("kind"))
+          writer.write_collection_of_enum_values("leftOut", @backing_store.get("leftOut"))
           writer.write_enum_value("outcome", @backing_store.get("outcome"))
           writer.write_date_time_value("propertiesAsOf", @backing_store.get("propertiesAsOf"))
           writer.write_string_value("reason", @backing_store.get("reason"))

@@ -11,6 +11,15 @@ module Sphericon
         include MicrosoftKiotaAbstractions::BackedModel
         include MicrosoftKiotaAbstractions::AdditionalDataHolder
 
+        # An Ad audience uses the Connection: it must be turned off or left before the Connection can be removed.
+        def ad_audiences
+          @backing_store.get("adAudiences")
+        end
+
+        def ad_audiences=(value)
+          @backing_store.set("adAudiences", value)
+        end
+
         # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
         def additional_data
           @backing_store.get("AdditionalData")
@@ -61,6 +70,7 @@ module Sphericon
         # @return a i_dictionary
         def get_field_deserializers
           {
+            "adAudiences" => ->(n) { @backing_store.set("adAudiences", n.get_boolean_value) },
             "senders" => ->(n) { @backing_store.set("senders", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ConnectionSender.create_from_discriminator_value(pn) })) },
             "topicSubscriptions" => ->(n) { @backing_store.set("topicSubscriptions", n.get_boolean_value) }
           }
@@ -72,6 +82,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
+          writer.write_boolean_value("adAudiences", @backing_store.get("adAudiences"))
           writer.write_collection_of_object_values("senders", @backing_store.get("senders"))
           writer.write_boolean_value("topicSubscriptions", @backing_store.get("topicSubscriptions"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))

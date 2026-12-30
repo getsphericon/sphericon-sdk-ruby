@@ -57,7 +57,7 @@ module Sphericon
             @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::IntegrationResource.create_from_discriminator_value(pn) }, error_mapping)
           end
 
-          # Update an integration; a deleted one is read-only and answers 404
+          # Update an integration; a deleted one is read-only and answers 404. A `config` that names another Connection moves the sender there, which a paused Connection refuses with 409; one that keeps the sender on its Connection is saved, also while that Connection is paused
           # @param body Update an Integration. Omit `config` to keep stored credentials; blank secret fields inside it keep the stored secret.
           # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
           # @return a Fiber of integration_resource
@@ -105,7 +105,7 @@ module Sphericon
             request_info
           end
 
-          # Update an integration; a deleted one is read-only and answers 404
+          # Update an integration; a deleted one is read-only and answers 404. A `config` that names another Connection moves the sender there, which a paused Connection refuses with 409; one that keeps the sender on its Connection is saved, also while that Connection is paused
           # @param body Update an Integration. Omit `config` to keep stored credentials; blank secret fields inside it keep the stored secret.
           # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
           # @return a request_information

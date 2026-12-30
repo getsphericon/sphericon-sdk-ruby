@@ -78,6 +78,15 @@ module Sphericon
           @backing_store.set("eventTypes", value)
         end
 
+        # The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty when it leaves nothing out. A revoked token stays in the list until it is taken out.
+        def excluded_api_token_ids
+          @backing_store.get("excludedApiTokenIds")
+        end
+
+        def excluded_api_token_ids=(value)
+          @backing_store.set("excludedApiTokenIds", value)
+        end
+
         # Present while deliveries are failing; cleared by the next 2xx
         def failure
           @backing_store.get("failure")
@@ -94,6 +103,15 @@ module Sphericon
 
         def id=(value)
           @backing_store.set("id", value)
+        end
+
+        # Until when the receiver is paused: it answered a delivery with `429`, or `503` with `Retry-After`, so queued deliveries wait until then. `null` with no pause, or once the time has passed. Disabling and enabling the endpoint, or changing its URL, ends the pause
+        def paused_until
+          @backing_store.get("pausedUntil")
+        end
+
+        def paused_until=(value)
+          @backing_store.set("pausedUntil", value)
         end
 
         # The revision of the state this answer shows (ADR 0119, 0222), which is also the answer's `ETag`: an update names it in `If-Match`
@@ -123,6 +141,15 @@ module Sphericon
           @backing_store.set("url", value)
         end
 
+        # How many deliveries wait: those that have not had their turn, and those a disabled endpointkeeps. A retry after a failure is not counted. Set where the endpoint is answered on its own,absent in a list (ADR 0418)
+        def waiting_deliveries
+          @backing_store.get("waitingDeliveries")
+        end
+
+        def waiting_deliveries=(value)
+          @backing_store.set("waitingDeliveries", value)
+        end
+
         # Instantiates a new WebhookResource and sets the default values.
         # @return a void
         def initialize
@@ -149,11 +176,14 @@ module Sphericon
             "disabledReason" => ->(n) { @backing_store.set("disabledReason", n.get_enum_value(Sphericon::Generated::Models::WebhookDisabledReason)) },
             "enabled" => ->(n) { @backing_store.set("enabled", n.get_boolean_value) },
             "eventTypes" => ->(n) { @backing_store.set("eventTypes", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::WebhookEventSelection.create_from_discriminator_value(pn) })) },
+            "excludedApiTokenIds" => ->(n) { @backing_store.set("excludedApiTokenIds", n.get_collection_of_primitive_values(String)) },
             "failure" => ->(n) { @backing_store.set("failure", n.get_object_value(->(pn) { Sphericon::Generated::Models::WebhookFailure.create_from_discriminator_value(pn) })) },
             "id" => ->(n) { @backing_store.set("id", n.get_string_value) },
+            "pausedUntil" => ->(n) { @backing_store.set("pausedUntil", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
             "revision" => ->(n) { @backing_store.set("revision", n.get_number_value) },
             "updatedAt" => ->(n) { @backing_store.set("updatedAt", n.get_date_time_value) },
-            "url" => ->(n) { @backing_store.set("url", n.get_string_value) }
+            "url" => ->(n) { @backing_store.set("url", n.get_string_value) },
+            "waitingDeliveries" => ->(n) { @backing_store.set("waitingDeliveries", n.get_number_value) }
           }
         end
 
@@ -169,11 +199,14 @@ module Sphericon
           writer.write_enum_value("disabledReason", @backing_store.get("disabledReason"))
           writer.write_boolean_value("enabled", @backing_store.get("enabled"))
           writer.write_collection_of_object_values("eventTypes", @backing_store.get("eventTypes"))
+          writer.write_collection_of_primitive_values("excludedApiTokenIds", @backing_store.get("excludedApiTokenIds"))
           writer.write_object_value("failure", @backing_store.get("failure"))
           writer.write_string_value("id", @backing_store.get("id"))
+          writer.write_object_value("pausedUntil", @backing_store.get("pausedUntil"))
           writer.write_number_value("revision", @backing_store.get("revision"))
           writer.write_date_time_value("updatedAt", @backing_store.get("updatedAt"))
           writer.write_string_value("url", @backing_store.get("url"))
+          writer.write_number_value("waitingDeliveries", @backing_store.get("waitingDeliveries"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

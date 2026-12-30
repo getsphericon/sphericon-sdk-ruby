@@ -31,6 +31,15 @@ module Sphericon
           @backing_store.set("eventTypes", value)
         end
 
+        # The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty by default, which leaves nothing out. Each is an API token of this Workspace that is not revoked: not a Personal token, an Agent connection or an Organization token.
+        def excluded_api_token_ids
+          @backing_store.get("excludedApiTokenIds")
+        end
+
+        def excluded_api_token_ids=(value)
+          @backing_store.set("excludedApiTokenIds", value)
+        end
+
         # Destination URL (absolute http or https)
         def url
           @backing_store.get("url")
@@ -61,6 +70,7 @@ module Sphericon
           {
             "enabled" => ->(n) { @backing_store.set("enabled", n.get_boolean_value) },
             "eventTypes" => ->(n) { @backing_store.set("eventTypes", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::WebhookEventSelectionInput.create_from_discriminator_value(pn) })) },
+            "excludedApiTokenIds" => ->(n) { @backing_store.set("excludedApiTokenIds", n.get_collection_of_primitive_values(String)) },
             "url" => ->(n) { @backing_store.set("url", n.get_string_value) }
           }
         end
@@ -73,6 +83,7 @@ module Sphericon
 
           writer.write_boolean_value("enabled", @backing_store.get("enabled"))
           writer.write_collection_of_object_values("eventTypes", @backing_store.get("eventTypes"))
+          writer.write_collection_of_primitive_values("excludedApiTokenIds", @backing_store.get("excludedApiTokenIds"))
           writer.write_string_value("url", @backing_store.get("url"))
         end
       end

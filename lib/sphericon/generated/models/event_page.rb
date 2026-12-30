@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # A page of the Workspace's Events, the last recorded first, with the exact totals of the list (ADR 0342)
+      # A page of the Workspace's Events, the newest first by `occurredAt`, with the exact totals of the list (ADR 0342)
       class EventPage
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel

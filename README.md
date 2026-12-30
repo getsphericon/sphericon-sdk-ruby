@@ -3,7 +3,7 @@
 A Ruby client of Sphericon's external API (`/api`), generated from its OpenAPI document with Kiota.
 It needs Ruby 3.3 or later.
 
-Generated from Sphericon v0.29.1.
+Generated from Sphericon v0.30.0.
 
 ## Install
 

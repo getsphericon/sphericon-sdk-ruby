@@ -24,6 +24,15 @@ module Sphericon
         # Stores model information.
         attr_accessor :backing_store
 
+        # What made the change; a Redelivery sends the source the first delivery had
+        def change_source
+          @backing_store.get("changeSource")
+        end
+
+        def change_source=(value)
+          @backing_store.set("changeSource", value)
+        end
+
         # The Contact the event is about; null for an anonymous Event and for an event about no Contact
         def contact_id
           @backing_store.get("contactId")
@@ -107,6 +116,7 @@ module Sphericon
         # @return a i_dictionary
         def get_field_deserializers
           {
+            "changeSource" => ->(n) { @backing_store.set("changeSource", n.get_object_value(->(pn) { Sphericon::Generated::Models::WebhookChangeSource.create_from_discriminator_value(pn) })) },
             "contactId" => ->(n) { @backing_store.set("contactId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
             "data" => ->(n) { @backing_store.set("data", n.get_object_value(->(pn) { Sphericon::Generated::Models::MessageClickWebhookData.create_from_discriminator_value(pn) })) },
             "id" => ->(n) { @backing_store.set("id", n.get_string_value) },
@@ -123,6 +133,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
+          writer.write_object_value("changeSource", @backing_store.get("changeSource"))
           writer.write_object_value("contactId", @backing_store.get("contactId"))
           writer.write_object_value("data", @backing_store.get("data"))
           writer.write_string_value("id", @backing_store.get("id"))
