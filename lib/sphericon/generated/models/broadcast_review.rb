@@ -68,6 +68,15 @@ module Sphericon
           @backing_store.set("revision", value)
         end
 
+        # The size of a Split test's groups; absent for a broadcast that is no Split test or has no countable audience
+        def sample_size
+          @backing_store.get("sampleSize")
+        end
+
+        def sample_size=(value)
+          @backing_store.set("sampleSize", value)
+        end
+
         # Who last changed the segment the broadcast is sent to: its author with the latest write. Absent while no segment is chosen or when nobody wrote the segment
         def segment_author
           @backing_store.get("segmentAuthor")
@@ -86,7 +95,16 @@ module Sphericon
           @backing_store.set("segmentVersion", value)
         end
 
-        # Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain's volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap and the Provider limit
+        # Of `recipients`, how many the test share of a Split test would take; absent for a broadcast that is no Split test
+        def test_recipients
+          @backing_store.get("testRecipients")
+        end
+
+        def test_recipients=(value)
+          @backing_store.set("testRecipients", value)
+        end
+
+        # Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain's volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap, the Provider limit and the Variants of a Split test
         def warnings
           @backing_store.get("warnings")
         end
@@ -120,8 +138,10 @@ module Sphericon
             "recipients" => ->(n) { @backing_store.set("recipients", n.get_number_value) },
             "refusals" => ->(n) { @backing_store.set("refusals", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ReviewRefusal.create_from_discriminator_value(pn) })) },
             "revision" => ->(n) { @backing_store.set("revision", n.get_number_value) },
+            "sampleSize" => ->(n) { @backing_store.set("sampleSize", n.get_object_value(->(pn) { Sphericon::Generated::Models::SplitTestSampleSize.create_from_discriminator_value(pn) })) },
             "segmentAuthor" => ->(n) { @backing_store.set("segmentAuthor", n.get_object_value(->(pn) { Sphericon::Generated::Models::Author.create_from_discriminator_value(pn) })) },
             "segmentVersion" => ->(n) { @backing_store.set("segmentVersion", n.get_number_value) },
+            "testRecipients" => ->(n) { @backing_store.set("testRecipients", n.get_number_value) },
             "warnings" => ->(n) { @backing_store.set("warnings", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ReviewWarning.create_from_discriminator_value(pn) })) }
           }
         end
@@ -137,8 +157,10 @@ module Sphericon
           writer.write_number_value("recipients", @backing_store.get("recipients"))
           writer.write_collection_of_object_values("refusals", @backing_store.get("refusals"))
           writer.write_number_value("revision", @backing_store.get("revision"))
+          writer.write_object_value("sampleSize", @backing_store.get("sampleSize"))
           writer.write_object_value("segmentAuthor", @backing_store.get("segmentAuthor"))
           writer.write_number_value("segmentVersion", @backing_store.get("segmentVersion"))
+          writer.write_number_value("testRecipients", @backing_store.get("testRecipients"))
           writer.write_collection_of_object_values("warnings", @backing_store.get("warnings"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end

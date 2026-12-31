@@ -9,7 +9,6 @@ module Sphericon
         Deactivated: "deactivated",
         Direct: "direct",
         Telegram_link: "telegram_link",
-        Reply: "reply",
         Merged: "merged"
       }.freeze
     end

@@ -32,7 +32,7 @@ module Sphericon
           @backing_store.set("created", value)
         end
 
-        # Order operations processed.
+        # Order operations processed, or the rows a Warehouse feed sent.
         def processed
           @backing_store.get("processed")
         end

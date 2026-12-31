@@ -22,7 +22,7 @@ module Sphericon
           @backing_store.set("channel", value)
         end
 
-        # The id of the Variant to write; omitted is the Broadcast's one Variant. An id the Broadcast has no Variant of is refused with 400.
+        # The id of the Variant to write; omitted is the Variant at its place in the list when no Variant names an id, else a new one. An id the Broadcast has no Variant of is refused with 400.
         def id
           @backing_store.get("id")
         end

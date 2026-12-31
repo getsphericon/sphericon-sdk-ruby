@@ -311,6 +311,15 @@ module Sphericon
           @backing_store.set("untrackedCount", value)
         end
 
+        # The figures of each Variant of a Split test, in the Variants' order; empty for a broadcast that is no Split test
+        def variants
+          @backing_store.get("variants")
+        end
+
+        def variants=(value)
+          @backing_store.set("variants", value)
+        end
+
         # The pending recipients whose send waits now, by the cause of its latest Deferral (ADR 0178): every cause of the closed list in its order, one none waits for at zero; all zero once the broadcast is no longer sending
         def waiting_by_cause
           @backing_store.get("waitingByCause")
@@ -372,6 +381,7 @@ module Sphericon
             "undeliveredCount" => ->(n) { @backing_store.set("undeliveredCount", n.get_object_value(->(pn) { Sphericon::Generated::Models::BroadcastReportUndeliveredCount.create_from_discriminator_value(pn) })) },
             "unsubscribedCount" => ->(n) { @backing_store.set("unsubscribedCount", n.get_number_value) },
             "untrackedCount" => ->(n) { @backing_store.set("untrackedCount", n.get_number_value) },
+            "variants" => ->(n) { @backing_store.set("variants", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::BroadcastVariantFigures.create_from_discriminator_value(pn) })) },
             "waitingByCause" => ->(n) { @backing_store.set("waitingByCause", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::DeferralCauseCount.create_from_discriminator_value(pn) })) }
           }
         end
@@ -414,6 +424,7 @@ module Sphericon
           writer.write_object_value("undeliveredCount", @backing_store.get("undeliveredCount"))
           writer.write_number_value("unsubscribedCount", @backing_store.get("unsubscribedCount"))
           writer.write_number_value("untrackedCount", @backing_store.get("untrackedCount"))
+          writer.write_collection_of_object_values("variants", @backing_store.get("variants"))
           writer.write_collection_of_object_values("waitingByCause", @backing_store.get("waitingByCause"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end

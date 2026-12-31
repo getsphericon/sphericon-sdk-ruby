@@ -32,6 +32,15 @@ module Sphericon
           @backing_store.set("contactId", value)
         end
 
+        # How the Contact first came to exist.
+        def created_via
+          @backing_store.get("createdVia")
+        end
+
+        def created_via=(value)
+          @backing_store.set("createdVia", value)
+        end
+
         # The Contact's email address
         def email
           @backing_store.get("email")
@@ -39,15 +48,6 @@ module Sphericon
 
         def email=(value)
           @backing_store.set("email", value)
-        end
-
-        # How the Contact first came to exist.
-        def source
-          @backing_store.get("source")
-        end
-
-        def source=(value)
-          @backing_store.set("source", value)
         end
 
         # Instantiates a new ContactCreatedWebhookData and sets the default values.
@@ -71,8 +71,8 @@ module Sphericon
         def get_field_deserializers
           {
             "contactId" => ->(n) { @backing_store.set("contactId", n.get_string_value) },
-            "email" => ->(n) { @backing_store.set("email", n.get_string_value) },
-            "source" => ->(n) { @backing_store.set("source", n.get_enum_value(Sphericon::Generated::Models::ContactExportSource)) }
+            "createdVia" => ->(n) { @backing_store.set("createdVia", n.get_enum_value(Sphericon::Generated::Models::ContactCreatedVia)) },
+            "email" => ->(n) { @backing_store.set("email", n.get_string_value) }
           }
         end
 
@@ -83,8 +83,8 @@ module Sphericon
           raise StandardError, "writer cannot be null" if writer.nil?
 
           writer.write_string_value("contactId", @backing_store.get("contactId"))
+          writer.write_enum_value("createdVia", @backing_store.get("createdVia"))
           writer.write_string_value("email", @backing_store.get("email"))
-          writer.write_enum_value("source", @backing_store.get("source"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

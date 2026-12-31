@@ -49,6 +49,24 @@ module Sphericon
           @backing_store.set("segmentId", value)
         end
 
+        # Test hours; default 4, 24 on revenue
+        def test_duration
+          @backing_store.get("testDuration")
+        end
+
+        def test_duration=(value)
+          @backing_store.set("testDuration", value)
+        end
+
+        # Test share %, default 20
+        def test_share
+          @backing_store.get("testShare")
+        end
+
+        def test_share=(value)
+          @backing_store.set("testShare", value)
+        end
+
         # The topic the broadcast belongs to (ADR 0276), chosen while it is a draft; null removes it, omitted keeps it. An unknown or archived topic is refused with 400; the stored one written again is kept.
         def topic_id
           @backing_store.get("topicId")
@@ -58,13 +76,22 @@ module Sphericon
           @backing_store.set("topicId", value)
         end
 
-        # What the broadcast says, one Variant for now; an omitted field of it keeps its value. Omitted keeps the content.
+        # Its content: one Variant, or up to 8 to split test; an omitted field of it keeps its value. Omitted keeps the content.
         def variants
           @backing_store.get("variants")
         end
 
         def variants=(value)
           @backing_store.set("variants", value)
+        end
+
+        # Default click_rate
+        def winner_metric
+          @backing_store.get("winnerMetric")
+        end
+
+        def winner_metric=(value)
+          @backing_store.set("winnerMetric", value)
         end
 
         # Instantiates a new UpdateEmailBroadcastInput and sets the default values.
@@ -90,8 +117,11 @@ module Sphericon
             "integrationId" => ->(n) { @backing_store.set("integrationId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
             "name" => ->(n) { @backing_store.set("name", n.get_string_value) },
             "segmentId" => ->(n) { @backing_store.set("segmentId", n.get_string_value) },
+            "testDuration" => ->(n) { @backing_store.set("testDuration", n.get_object_value(->(pn) { Sphericon::Generated::Models::SplitTestHours.create_from_discriminator_value(pn) })) },
+            "testShare" => ->(n) { @backing_store.set("testShare", n.get_object_value(->(pn) { Sphericon::Generated::Models::SplitTestShare.create_from_discriminator_value(pn) })) },
             "topicId" => ->(n) { @backing_store.set("topicId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
-            "variants" => ->(n) { @backing_store.set("variants", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::UpdateEmailBroadcastVariantInput.create_from_discriminator_value(pn) })) }
+            "variants" => ->(n) { @backing_store.set("variants", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::UpdateEmailBroadcastVariantInput.create_from_discriminator_value(pn) })) },
+            "winnerMetric" => ->(n) { @backing_store.set("winnerMetric", n.get_enum_value(Sphericon::Generated::Models::WinnerMetric)) }
           }
         end
 
@@ -105,8 +135,11 @@ module Sphericon
           writer.write_object_value("integrationId", @backing_store.get("integrationId"))
           writer.write_string_value("name", @backing_store.get("name"))
           writer.write_string_value("segmentId", @backing_store.get("segmentId"))
+          writer.write_object_value("testDuration", @backing_store.get("testDuration"))
+          writer.write_object_value("testShare", @backing_store.get("testShare"))
           writer.write_object_value("topicId", @backing_store.get("topicId"))
           writer.write_collection_of_object_values("variants", @backing_store.get("variants"))
+          writer.write_enum_value("winnerMetric", @backing_store.get("winnerMetric"))
         end
       end
     end

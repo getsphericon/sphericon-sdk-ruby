@@ -10,7 +10,8 @@ module Sphericon
         HookSetup: "hookSetup",
         TelegramBot: "telegramBot",
         EmailSend: "emailSend",
-        WhatsappSend: "whatsappSend"
+        WhatsappSend: "whatsappSend",
+        WarehouseFeed: "warehouseFeed"
       }.freeze
     end
   end

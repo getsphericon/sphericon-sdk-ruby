@@ -5,6 +5,8 @@ module Sphericon
     module Models
       # Every API token scope: the one vocabulary of the external API
       ApiTokenScope = {
+        Ad_spendRead: "ad_spend:read",
+        Ad_spendWrite: "ad_spend:write",
         AnalyticsRead: "analytics:read",
         AttentionRead: "attention:read",
         ContactsRead: "contacts:read",

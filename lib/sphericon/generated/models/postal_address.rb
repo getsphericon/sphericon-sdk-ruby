@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # A Workspace’s physical mailing address in the layout of its country (ADR 0183).
+      # A Workspace’s physical mailing address in the layout of its country (ADR 0156).
       class PostalAddress
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel

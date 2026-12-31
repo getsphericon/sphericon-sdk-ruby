@@ -4,6 +4,7 @@ require "microsoft_kiota_abstractions"
 require_relative "../../models/models"
 require_relative "./archive/archive_request_builder"
 require_relative "./cancel/cancel_request_builder"
+require_relative "./pick_winner/pick_winner_request_builder"
 require_relative "./report/report_request_builder"
 require_relative "./review/review_request_builder"
 require_relative "./schedule/schedule_request_builder"
@@ -26,6 +27,11 @@ module Sphericon
           # The cancel property
           def cancel
             Sphericon::Generated::EmailBroadcasts::Item::Cancel::CancelRequestBuilder.new(@path_parameters, @request_adapter)
+          end
+
+          # The pickWinner property
+          def pick_winner
+            Sphericon::Generated::EmailBroadcasts::Item::PickWinner::PickWinnerRequestBuilder.new(@path_parameters, @request_adapter)
           end
 
           # The report property

@@ -114,7 +114,7 @@ module Sphericon
           @backing_store.set("schedule", value)
         end
 
-        # Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0202). Once the broadcast leaves draft it pins the segment's latest version (`segmentVersion`), which its recipients are resolved from. The name is the segment's own, current one (ADR 0316): a rename shows at once.
+        # Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0149). Once the broadcast leaves draft it pins the segment's latest version (`segmentVersion`), which its recipients are resolved from. The name is the segment's own, current one (ADR 0316): a rename shows at once.
         def segment
           @backing_store.get("segment")
         end
@@ -159,6 +159,42 @@ module Sphericon
           @backing_store.set("stats", value)
         end
 
+        # How many hours the test window stays open; null for a broadcast that was never a Split test
+        def test_duration
+          @backing_store.get("testDuration")
+        end
+
+        def test_duration=(value)
+          @backing_store.set("testDuration", value)
+        end
+
+        # When the Split test's window ends: the test duration after the last message of the test share went out. Null until it did, and for a broadcast that is no Split test
+        def test_ends_at
+          @backing_store.get("testEndsAt")
+        end
+
+        def test_ends_at=(value)
+          @backing_store.set("testEndsAt", value)
+        end
+
+        # Of `recipients`, how many the test share of a Split test would take; absent for a broadcast that is no Split test
+        def test_recipients
+          @backing_store.get("testRecipients")
+        end
+
+        def test_recipients=(value)
+          @backing_store.set("testRecipients", value)
+        end
+
+        # The percent of the audience that receives the test share; null for a broadcast that was never a Split test
+        def test_share
+          @backing_store.get("testShare")
+        end
+
+        def test_share=(value)
+          @backing_store.set("testShare", value)
+        end
+
         # The topic the broadcast belongs to (ADR 0276); null for none. An opt-out of it stops the broadcast's email with an opt-out of all broadcasts, and the broadcast's unsubscribe link leaves the topic. It is chosen while the broadcast is a draft and fixed with its content.
         def topic_id
           @backing_store.get("topicId")
@@ -184,6 +220,33 @@ module Sphericon
 
         def updated_at=(value)
           @backing_store.set("updatedAt", value)
+        end
+
+        # What the Split test's Winner is picked by; null for a broadcast that was never a Split test
+        def winner_metric
+          @backing_store.get("winnerMetric")
+        end
+
+        def winner_metric=(value)
+          @backing_store.set("winnerMetric", value)
+        end
+
+        # The Variant picked as the Winner of the Split test; null while none is
+        def winner_variant_id
+          @backing_store.get("winnerVariantId")
+        end
+
+        def winner_variant_id=(value)
+          @backing_store.set("winnerVariantId", value)
+        end
+
+        # How it was picked, read once; null while no Winner is
+        def winner_verdict
+          @backing_store.get("winnerVerdict")
+        end
+
+        def winner_verdict=(value)
+          @backing_store.set("winnerVerdict", value)
         end
 
         # Instantiates a new BroadcastSummary and sets the default values.
@@ -221,9 +284,16 @@ module Sphericon
             "sendState" => ->(n) { @backing_store.set("sendState", n.get_enum_value(Sphericon::Generated::Models::BroadcastSendState)) },
             "sentAt" => ->(n) { @backing_store.set("sentAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
             "stats" => ->(n) { @backing_store.set("stats", n.get_object_value(->(pn) { Sphericon::Generated::Models::BroadcastFigures.create_from_discriminator_value(pn) })) },
+            "testDuration" => ->(n) { @backing_store.set("testDuration", n.get_object_value(->(pn) { Sphericon::Generated::Models::BroadcastSummaryTestDuration.create_from_discriminator_value(pn) })) },
+            "testEndsAt" => ->(n) { @backing_store.set("testEndsAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
+            "testRecipients" => ->(n) { @backing_store.set("testRecipients", n.get_number_value) },
+            "testShare" => ->(n) { @backing_store.set("testShare", n.get_object_value(->(pn) { Sphericon::Generated::Models::BroadcastSummaryTestShare.create_from_discriminator_value(pn) })) },
             "topicId" => ->(n) { @backing_store.set("topicId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
             "unsent" => ->(n) { @backing_store.set("unsent", n.get_number_value) },
-            "updatedAt" => ->(n) { @backing_store.set("updatedAt", n.get_date_time_value) }
+            "updatedAt" => ->(n) { @backing_store.set("updatedAt", n.get_date_time_value) },
+            "winnerMetric" => ->(n) { @backing_store.set("winnerMetric", n.get_enum_value(Sphericon::Generated::Models::WinnerMetric)) },
+            "winnerVariantId" => ->(n) { @backing_store.set("winnerVariantId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
+            "winnerVerdict" => ->(n) { @backing_store.set("winnerVerdict", n.get_enum_value(Sphericon::Generated::Models::WinnerVerdict)) }
           }
         end
 
@@ -248,9 +318,16 @@ module Sphericon
           writer.write_enum_value("sendState", @backing_store.get("sendState"))
           writer.write_object_value("sentAt", @backing_store.get("sentAt"))
           writer.write_object_value("stats", @backing_store.get("stats"))
+          writer.write_object_value("testDuration", @backing_store.get("testDuration"))
+          writer.write_object_value("testEndsAt", @backing_store.get("testEndsAt"))
+          writer.write_number_value("testRecipients", @backing_store.get("testRecipients"))
+          writer.write_object_value("testShare", @backing_store.get("testShare"))
           writer.write_object_value("topicId", @backing_store.get("topicId"))
           writer.write_number_value("unsent", @backing_store.get("unsent"))
           writer.write_date_time_value("updatedAt", @backing_store.get("updatedAt"))
+          writer.write_enum_value("winnerMetric", @backing_store.get("winnerMetric"))
+          writer.write_object_value("winnerVariantId", @backing_store.get("winnerVariantId"))
+          writer.write_enum_value("winnerVerdict", @backing_store.get("winnerVerdict"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

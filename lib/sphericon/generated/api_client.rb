@@ -5,6 +5,7 @@ require "microsoft_kiota_serialization_form"
 require "microsoft_kiota_serialization_json"
 require "microsoft_kiota_serialization_multipart"
 require "microsoft_kiota_serialization_text"
+require_relative "./ad_spend/ad_spend_request_builder"
 require_relative "./analytics/analytics_request_builder"
 require_relative "./attention/attention_request_builder"
 require_relative "./audit_entries/audit_entries_request_builder"
@@ -62,6 +63,11 @@ module Sphericon
   module Generated
     # The main entry point of the SDK, exposes the configuration and the fluent API.
     class ApiClient < MicrosoftKiotaAbstractions::BaseRequestBuilder
+      # The adSpend property
+      def ad_spend
+        Sphericon::Generated::AdSpend::AdSpendRequestBuilder.new(@path_parameters, @request_adapter)
+      end
+
       # The analytics property
       def analytics
         Sphericon::Generated::Analytics::AnalyticsRequestBuilder.new(@path_parameters, @request_adapter)

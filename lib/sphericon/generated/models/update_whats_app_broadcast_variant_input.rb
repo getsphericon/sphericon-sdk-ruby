@@ -31,7 +31,7 @@ module Sphericon
           @backing_store.set("content", value)
         end
 
-        # The id of the Variant to write; omitted is the Broadcast's one Variant
+        # The id of the Variant to write; omitted is the Variant at its place in the list when no Variant names an id, else a new one
         def id
           @backing_store.get("id")
         end

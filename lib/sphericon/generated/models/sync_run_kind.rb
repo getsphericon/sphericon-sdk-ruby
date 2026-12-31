@@ -3,10 +3,11 @@
 module Sphericon
   module Generated
     module Models
-      # What started a Sync run: a Member's import, or the schedule's reconciliation.
+      # What runs: a Member's import, the schedule's reconciliation, or a load of a Warehouse feed.
       SyncRunKind = {
         Import: "import",
-        Reconciliation: "reconciliation"
+        Reconciliation: "reconciliation",
+        Warehouse_feed: "warehouse_feed"
       }.freeze
     end
   end

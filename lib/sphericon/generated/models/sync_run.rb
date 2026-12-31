@@ -59,7 +59,7 @@ module Sphericon
           @backing_store.set("id", value)
         end
 
-        # What started a Sync run: a Member's import, or the schedule's reconciliation.
+        # What runs: a Member's import, the schedule's reconciliation, or a load of a Warehouse feed.
         def kind
           @backing_store.get("kind")
         end

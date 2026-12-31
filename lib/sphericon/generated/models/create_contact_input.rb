@@ -10,7 +10,7 @@ module Sphericon
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
 
-        # https URL of the contact's photo
+        # https URL of the photo
         def avatar
           @backing_store.get("avatar")
         end
@@ -49,7 +49,7 @@ module Sphericon
           @backing_store.set("country", value)
         end
 
-        # Typed custom field values keyed by the field's machine key. A new key's first value sets thefield's type: a boolean, a number, a date (an ISO string: `2026-01-15T10:00:00Z`,`2026-01-15T10:00:00` or `2026-01-15`, the last two read in the Workspace time zone) or text.Send a date without time as a `YYYY-MM-DD` string, not a JavaScript `Date`: that serializesas UTC and lands on the previous day east of UTC
+        # Custom field values by machine key. A new key's first value sets its type: a boolean,a number, a date (`2026-01-15T10:00:00Z`, or `2026-01-15T10:00:00` and `2026-01-15` in theWorkspace time zone) or text. Send a date without time as `YYYY-MM-DD`, not a JavaScript`Date`, which may shift the day
         def custom_fields
           @backing_store.get("customFields")
         end
@@ -58,13 +58,22 @@ module Sphericon
           @backing_store.set("customFields", value)
         end
 
-        # Email address — optional; any alias key may be absent
+        # Email address — an alias key; each is optional
         def email
           @backing_store.get("email")
         end
 
         def email=(value)
           @backing_store.set("email", value)
+        end
+
+        # Your site verified that the `email` is the person's, which is no consent. Refused without one
+        def email_verified
+          @backing_store.get("emailVerified")
+        end
+
+        def email_verified=(value)
+          @backing_store.set("emailVerified", value)
         end
 
         # First name
@@ -85,7 +94,7 @@ module Sphericon
           @backing_store.set("lastName", value)
         end
 
-        # BCP 47 language tag of the language the contact reads in
+        # BCP 47 tag of the contact's language
         def locale
           @backing_store.get("locale")
         end
@@ -94,7 +103,7 @@ module Sphericon
           @backing_store.set("locale", value)
         end
 
-        # Phone number — an alias key, stored in E.164 (`+14155550100`). A number without a country codeis read with the contact's `country`; one that does not parse is refused on `phone`
+        # Phone number — an alias key, stored in E.164 (`+14155550100`). Without a country code it isread with the contact's `country`; refused on `phone` if it does not parse
         def phone
           @backing_store.get("phone")
         end
@@ -112,7 +121,7 @@ module Sphericon
           @backing_store.set("subjectId", value)
         end
 
-        # IANA time zone identifier
+        # IANA time zone
         def time_zone
           @backing_store.get("timeZone")
         end
@@ -146,6 +155,7 @@ module Sphericon
             "country" => ->(n) { @backing_store.set("country", n.get_object_value(->(pn) { Sphericon::Generated::Models::CountryCode.create_from_discriminator_value(pn) })) },
             "customFields" => ->(n) { @backing_store.set("customFields", n.get_object_value(->(pn) { Sphericon::Generated::Models::JsonObject.create_from_discriminator_value(pn) })) },
             "email" => ->(n) { @backing_store.set("email", n.get_object_value(->(pn) { Sphericon::Generated::Models::EmailAddress.create_from_discriminator_value(pn) })) },
+            "emailVerified" => ->(n) { @backing_store.set("emailVerified", n.get_boolean_value) },
             "firstName" => ->(n) { @backing_store.set("firstName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactName.create_from_discriminator_value(pn) })) },
             "lastName" => ->(n) { @backing_store.set("lastName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactName.create_from_discriminator_value(pn) })) },
             "locale" => ->(n) { @backing_store.set("locale", n.get_object_value(->(pn) { Sphericon::Generated::Models::LocaleTag.create_from_discriminator_value(pn) })) },
@@ -167,6 +177,7 @@ module Sphericon
           writer.write_object_value("country", @backing_store.get("country"))
           writer.write_object_value("customFields", @backing_store.get("customFields"))
           writer.write_object_value("email", @backing_store.get("email"))
+          writer.write_boolean_value("emailVerified", @backing_store.get("emailVerified"))
           writer.write_object_value("firstName", @backing_store.get("firstName"))
           writer.write_object_value("lastName", @backing_store.get("lastName"))
           writer.write_object_value("locale", @backing_store.get("locale"))

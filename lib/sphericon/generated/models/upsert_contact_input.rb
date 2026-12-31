@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # One contact to upsert, matched by its alias keys (subject id, email, phone). `subjectId` fillsonly a contact that has none. `email` and `phone` fill a contact that has none, and replace thoseof a contact found by its `subjectId`: a new address or phone another contact holds is left out,the rest of the item is written and the item carries the `keys_name_two_contacts` warning. A null`email` or `phone` clears nothing. Every other attribute given replaces the contact's, and nullclears it.
+      # One contact to upsert, matched by its alias keys (subject id, email, phone). `subjectId` fillsonly a contact that has none. `email` and `phone` fill a contact that has none, and replace thoseof a contact found by its `subjectId`. In either case, an email or phone another contact holdsis left out. The rest is written and the item carries the `keys_name_two_contacts` warning. A null`email` or `phone` clears nothing. Every other attribute given replaces the contact's, and nullclears it.
       class UpsertContactInput
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
@@ -74,6 +74,15 @@ module Sphericon
 
         def email_consent=(value)
           @backing_store.set("emailConsent", value)
+        end
+
+        # Whether your site verified the address as the person's: `true` verifies the item's `email`,refused without one, `false` takes it back. A new address starts unverified. Ignored whenthe contact keeps another address; `false` is refused when the contact has none. No consent isrecorded
+        def email_verified
+          @backing_store.get("emailVerified")
+        end
+
+        def email_verified=(value)
+          @backing_store.set("emailVerified", value)
         end
 
         # The Engagement tracking consent the contact's Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone
@@ -192,6 +201,7 @@ module Sphericon
             "customFields" => ->(n) { @backing_store.set("customFields", n.get_object_value(->(pn) { Sphericon::Generated::Models::JsonObject.create_from_discriminator_value(pn) })) },
             "email" => ->(n) { @backing_store.set("email", n.get_object_value(->(pn) { Sphericon::Generated::Models::EmailAddress.create_from_discriminator_value(pn) })) },
             "emailConsent" => ->(n) { @backing_store.set("emailConsent", n.get_object_value(->(pn) { Sphericon::Generated::Models::ImportedConsentEvidence.create_from_discriminator_value(pn) })) },
+            "emailVerified" => ->(n) { @backing_store.set("emailVerified", n.get_boolean_value) },
             "engagementTracking" => ->(n) { @backing_store.set("engagementTracking", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactEngagementTrackingInput.create_from_discriminator_value(pn) })) },
             "firstName" => ->(n) { @backing_store.set("firstName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactName.create_from_discriminator_value(pn) })) },
             "lastName" => ->(n) { @backing_store.set("lastName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactName.create_from_discriminator_value(pn) })) },
@@ -218,6 +228,7 @@ module Sphericon
           writer.write_object_value("customFields", @backing_store.get("customFields"))
           writer.write_object_value("email", @backing_store.get("email"))
           writer.write_object_value("emailConsent", @backing_store.get("emailConsent"))
+          writer.write_boolean_value("emailVerified", @backing_store.get("emailVerified"))
           writer.write_object_value("engagementTracking", @backing_store.get("engagementTracking"))
           writer.write_object_value("firstName", @backing_store.get("firstName"))
           writer.write_object_value("lastName", @backing_store.get("lastName"))

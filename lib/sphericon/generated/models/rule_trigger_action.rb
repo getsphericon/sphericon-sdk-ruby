@@ -14,6 +14,7 @@ module Sphericon
         EmailOpened: "email.opened",
         EmailUnsubscribed: "email.unsubscribed",
         EmailConfirmed: "email.confirmed",
+        EmailVerified: "email.verified",
         ContactTagged: "contact.tagged",
         ContactUntagged: "contact.untagged",
         ContactField_changed: "contact.field_changed",

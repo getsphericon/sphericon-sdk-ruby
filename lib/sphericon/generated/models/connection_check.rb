@@ -41,7 +41,7 @@ module Sphericon
         # Stores model information.
         attr_accessor :backing_store
 
-        # The features property
+        # `warehouseFeed` is absent for an account with other uses and no feed turned on.
         def features
           @backing_store.get("features")
         end
@@ -75,6 +75,15 @@ module Sphericon
 
         def senders=(value)
           @backing_store.set("senders", value)
+        end
+
+        # The property of the account schema that is wrong; only beside `setupRequired`, when known.
+        def setting
+          @backing_store.get("setting")
+        end
+
+        def setting=(value)
+          @backing_store.set("setting", value)
         end
 
         # What the check found wrong with a setting, by code and property.
@@ -112,6 +121,7 @@ module Sphericon
             "issue" => ->(n) { @backing_store.set("issue", n.get_enum_value(Sphericon::Generated::Models::ConnectionCheckIssue)) },
             "permissions" => ->(n) { @backing_store.set("permissions", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ConnectionPermissionCheck.create_from_discriminator_value(pn) })) },
             "senders" => ->(n) { @backing_store.set("senders", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ConnectionSenderCheck.create_from_discriminator_value(pn) })) },
+            "setting" => ->(n) { @backing_store.set("setting", n.get_string_value) },
             "warnings" => ->(n) { @backing_store.set("warnings", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::SenderWarning.create_from_discriminator_value(pn) })) }
           }
         end
@@ -128,6 +138,7 @@ module Sphericon
           writer.write_enum_value("issue", @backing_store.get("issue"))
           writer.write_collection_of_object_values("permissions", @backing_store.get("permissions"))
           writer.write_collection_of_object_values("senders", @backing_store.get("senders"))
+          writer.write_string_value("setting", @backing_store.get("setting"))
           writer.write_collection_of_object_values("warnings", @backing_store.get("warnings"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end

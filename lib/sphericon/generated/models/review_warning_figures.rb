@@ -60,7 +60,7 @@ module Sphericon
           @backing_store.set("perDay", value)
         end
 
-        # The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)
+        # The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`, `split_test_variants`)
         def recipients
           @backing_store.get("recipients")
         end
@@ -76,6 +76,24 @@ module Sphericon
 
         def sending_domain=(value)
           @backing_store.set("sendingDomain", value)
+        end
+
+        # The recipients under which so many Variants are warned of (`split_test_variants`)
+        def small_audience
+          @backing_store.get("smallAudience")
+        end
+
+        def small_audience=(value)
+          @backing_store.set("smallAudience", value)
+        end
+
+        # How many Variants the broadcast has (`split_test_variants`)
+        def variants
+          @backing_store.get("variants")
+        end
+
+        def variants=(value)
+          @backing_store.set("variants", value)
         end
 
         # Instantiates a new ReviewWarningFigures and sets the default values.
@@ -103,7 +121,9 @@ module Sphericon
             "finishesAt" => ->(n) { @backing_store.set("finishesAt", n.get_date_time_value) },
             "perDay" => ->(n) { @backing_store.set("perDay", n.get_number_value) },
             "recipients" => ->(n) { @backing_store.set("recipients", n.get_number_value) },
-            "sendingDomain" => ->(n) { @backing_store.set("sendingDomain", n.get_string_value) }
+            "sendingDomain" => ->(n) { @backing_store.set("sendingDomain", n.get_string_value) },
+            "smallAudience" => ->(n) { @backing_store.set("smallAudience", n.get_number_value) },
+            "variants" => ->(n) { @backing_store.set("variants", n.get_number_value) }
           }
         end
 
@@ -119,6 +139,8 @@ module Sphericon
           writer.write_number_value("perDay", @backing_store.get("perDay"))
           writer.write_number_value("recipients", @backing_store.get("recipients"))
           writer.write_string_value("sendingDomain", @backing_store.get("sendingDomain"))
+          writer.write_number_value("smallAudience", @backing_store.get("smallAudience"))
+          writer.write_number_value("variants", @backing_store.get("variants"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

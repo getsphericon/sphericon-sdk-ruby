@@ -69,6 +69,15 @@ module Sphericon
           @backing_store.set("createdAt", value)
         end
 
+        # The door the contact came through
+        def created_via
+          @backing_store.get("createdVia")
+        end
+
+        def created_via=(value)
+          @backing_store.set("createdVia", value)
+        end
+
         # Typed custom field values keyed by the field's machine key
         def custom_fields
           @backing_store.get("customFields")
@@ -85,6 +94,24 @@ module Sphericon
 
         def email=(value)
           @backing_store.set("email", value)
+        end
+
+        # When the email address was verified; null while it is not
+        def email_verified_at
+          @backing_store.get("emailVerifiedAt")
+        end
+
+        def email_verified_at=(value)
+          @backing_store.set("emailVerifiedAt", value)
+        end
+
+        # How the email address was verified; null while it is not
+        def email_verified_via
+          @backing_store.get("emailVerifiedVia")
+        end
+
+        def email_verified_via=(value)
+          @backing_store.set("emailVerifiedVia", value)
         end
 
         # Given name
@@ -130,15 +157,6 @@ module Sphericon
 
         def phone=(value)
           @backing_store.set("phone", value)
-        end
-
-        # The door the contact came through
-        def source
-          @backing_store.get("source")
-        end
-
-        def source=(value)
-          @backing_store.set("source", value)
         end
 
         # Canonical subject identifier
@@ -193,14 +211,16 @@ module Sphericon
             "city" => ->(n) { @backing_store.set("city", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactCity.create_from_discriminator_value(pn) })) },
             "country" => ->(n) { @backing_store.set("country", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactCountry.create_from_discriminator_value(pn) })) },
             "createdAt" => ->(n) { @backing_store.set("createdAt", n.get_date_time_value) },
+            "createdVia" => ->(n) { @backing_store.set("createdVia", n.get_enum_value(Sphericon::Generated::Models::ContactCreatedVia)) },
             "customFields" => ->(n) { @backing_store.set("customFields", n.get_object_value(->(pn) { Sphericon::Generated::Models::JsonObject.create_from_discriminator_value(pn) })) },
             "email" => ->(n) { @backing_store.set("email", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactEmail.create_from_discriminator_value(pn) })) },
+            "emailVerifiedAt" => ->(n) { @backing_store.set("emailVerifiedAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
+            "emailVerifiedVia" => ->(n) { @backing_store.set("emailVerifiedVia", n.get_enum_value(Sphericon::Generated::Models::EmailVerifiedVia)) },
             "firstName" => ->(n) { @backing_store.set("firstName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactFirstName.create_from_discriminator_value(pn) })) },
             "id" => ->(n) { @backing_store.set("id", n.get_string_value) },
             "lastName" => ->(n) { @backing_store.set("lastName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactLastName.create_from_discriminator_value(pn) })) },
             "locale" => ->(n) { @backing_store.set("locale", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactLocale.create_from_discriminator_value(pn) })) },
             "phone" => ->(n) { @backing_store.set("phone", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactPhone.create_from_discriminator_value(pn) })) },
-            "source" => ->(n) { @backing_store.set("source", n.get_enum_value(Sphericon::Generated::Models::ContactExportSource)) },
             "subjectId" => ->(n) { @backing_store.set("subjectId", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactSubjectId.create_from_discriminator_value(pn) })) },
             "timeZone" => ->(n) { @backing_store.set("timeZone", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactTimeZone.create_from_discriminator_value(pn) })) },
             "updatedAt" => ->(n) { @backing_store.set("updatedAt", n.get_date_time_value) }
@@ -218,14 +238,16 @@ module Sphericon
           writer.write_object_value("city", @backing_store.get("city"))
           writer.write_object_value("country", @backing_store.get("country"))
           writer.write_date_time_value("createdAt", @backing_store.get("createdAt"))
+          writer.write_enum_value("createdVia", @backing_store.get("createdVia"))
           writer.write_object_value("customFields", @backing_store.get("customFields"))
           writer.write_object_value("email", @backing_store.get("email"))
+          writer.write_object_value("emailVerifiedAt", @backing_store.get("emailVerifiedAt"))
+          writer.write_enum_value("emailVerifiedVia", @backing_store.get("emailVerifiedVia"))
           writer.write_object_value("firstName", @backing_store.get("firstName"))
           writer.write_string_value("id", @backing_store.get("id"))
           writer.write_object_value("lastName", @backing_store.get("lastName"))
           writer.write_object_value("locale", @backing_store.get("locale"))
           writer.write_object_value("phone", @backing_store.get("phone"))
-          writer.write_enum_value("source", @backing_store.get("source"))
           writer.write_object_value("subjectId", @backing_store.get("subjectId"))
           writer.write_object_value("timeZone", @backing_store.get("timeZone"))
           writer.write_date_time_value("updatedAt", @backing_store.get("updatedAt"))

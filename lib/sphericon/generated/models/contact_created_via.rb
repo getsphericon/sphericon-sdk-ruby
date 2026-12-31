@@ -4,7 +4,7 @@ module Sphericon
   module Generated
     module Models
       # How the contact first came to exist
-      ContactExportSource = {
+      ContactCreatedVia = {
         Manual: "manual",
         Api: "api",
         Tracker: "tracker",

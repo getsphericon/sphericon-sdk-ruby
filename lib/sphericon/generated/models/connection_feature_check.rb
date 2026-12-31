@@ -40,6 +40,15 @@ module Sphericon
           @backing_store.set("capability", value)
         end
 
+        # The tables of a Warehouse feed whose names are taken in the database by tables the feed did not make: it needs a database of its own. Present for a Warehouse feed only.
+        def foreign_tables
+          @backing_store.get("foreignTables")
+        end
+
+        def foreign_tables=(value)
+          @backing_store.set("foreignTables", value)
+        end
+
         # Present for delivery callbacks only.
         def hook_state
           @backing_store.get("hookState")
@@ -56,6 +65,24 @@ module Sphericon
 
         def issue=(value)
           @backing_store.set("issue", value)
+        end
+
+        # The rights the account lacks, as the service names them, such as `CREATE VIEW`; only beside `permissionDenied`, when known.
+        def missing_rights
+          @backing_store.get("missingRights")
+        end
+
+        def missing_rights=(value)
+          @backing_store.set("missingRights", value)
+        end
+
+        # The property of the account schema that is wrong; only beside `setupRequired`, when known.
+        def setting
+          @backing_store.get("setting")
+        end
+
+        def setting=(value)
+          @backing_store.set("setting", value)
         end
 
         # Instantiates a new ConnectionFeatureCheck and sets the default values.
@@ -80,8 +107,11 @@ module Sphericon
           {
             "availability" => ->(n) { @backing_store.set("availability", n.get_enum_value(Sphericon::Generated::Models::ConnectionCheckState)) },
             "capability" => ->(n) { @backing_store.set("capability", n.get_enum_value(Sphericon::Generated::Models::ProviderCapability)) },
+            "foreignTables" => ->(n) { @backing_store.set("foreignTables", n.get_collection_of_enum_values(Sphericon::Generated::Models::WarehouseFeedTableName)) },
             "hookState" => ->(n) { @backing_store.set("hookState", n.get_enum_value(Sphericon::Generated::Models::ConnectionHookState)) },
-            "issue" => ->(n) { @backing_store.set("issue", n.get_enum_value(Sphericon::Generated::Models::ConnectionCheckIssue)) }
+            "issue" => ->(n) { @backing_store.set("issue", n.get_enum_value(Sphericon::Generated::Models::ConnectionCheckIssue)) },
+            "missingRights" => ->(n) { @backing_store.set("missingRights", n.get_collection_of_primitive_values(String)) },
+            "setting" => ->(n) { @backing_store.set("setting", n.get_string_value) }
           }
         end
 
@@ -93,8 +123,11 @@ module Sphericon
 
           writer.write_enum_value("availability", @backing_store.get("availability"))
           writer.write_enum_value("capability", @backing_store.get("capability"))
+          writer.write_collection_of_enum_values("foreignTables", @backing_store.get("foreignTables"))
           writer.write_enum_value("hookState", @backing_store.get("hookState"))
           writer.write_enum_value("issue", @backing_store.get("issue"))
+          writer.write_collection_of_primitive_values("missingRights", @backing_store.get("missingRights"))
+          writer.write_string_value("setting", @backing_store.get("setting"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

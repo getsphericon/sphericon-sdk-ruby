@@ -27,6 +27,7 @@ module Sphericon
         BroadcastFailed: "broadcastFailed",
         WebhookDisabled: "webhookDisabled",
         WebhookDeliveriesLate: "webhookDeliveriesLate",
+        WarehouseFeedFailing: "warehouseFeedFailing",
         SendingDomainNotBulkReady: "sendingDomainNotBulkReady",
         IntegrationNoInboundAdapter: "integrationNoInboundAdapter",
         IntegrationSilentIngestHook: "integrationSilentIngestHook",

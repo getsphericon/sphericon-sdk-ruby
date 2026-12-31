@@ -87,6 +87,15 @@ module Sphericon
           @backing_store.set("email", value)
         end
 
+        # Whether the email address is known to be the person's. It says nothing about consent
+        def email_verified
+          @backing_store.get("emailVerified")
+        end
+
+        def email_verified=(value)
+          @backing_store.set("emailVerified", value)
+        end
+
         # First name
         def first_name
           @backing_store.get("firstName")
@@ -195,6 +204,7 @@ module Sphericon
             "createdAt" => ->(n) { @backing_store.set("createdAt", n.get_date_time_value) },
             "customFields" => ->(n) { @backing_store.set("customFields", n.get_object_value(->(pn) { Sphericon::Generated::Models::JsonObject.create_from_discriminator_value(pn) })) },
             "email" => ->(n) { @backing_store.set("email", n.get_object_value(->(pn) { Sphericon::Generated::Models::EmailAddress.create_from_discriminator_value(pn) })) },
+            "emailVerified" => ->(n) { @backing_store.set("emailVerified", n.get_boolean_value) },
             "firstName" => ->(n) { @backing_store.set("firstName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactName.create_from_discriminator_value(pn) })) },
             "id" => ->(n) { @backing_store.set("id", n.get_string_value) },
             "lastName" => ->(n) { @backing_store.set("lastName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactName.create_from_discriminator_value(pn) })) },
@@ -220,6 +230,7 @@ module Sphericon
           writer.write_date_time_value("createdAt", @backing_store.get("createdAt"))
           writer.write_object_value("customFields", @backing_store.get("customFields"))
           writer.write_object_value("email", @backing_store.get("email"))
+          writer.write_boolean_value("emailVerified", @backing_store.get("emailVerified"))
           writer.write_object_value("firstName", @backing_store.get("firstName"))
           writer.write_string_value("id", @backing_store.get("id"))
           writer.write_object_value("lastName", @backing_store.get("lastName"))

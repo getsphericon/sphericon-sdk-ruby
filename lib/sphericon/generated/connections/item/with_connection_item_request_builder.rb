@@ -11,6 +11,7 @@ require_relative "./pause/pause_request_builder"
 require_relative "./resume/resume_request_builder"
 require_relative "./sender_options/sender_options_request_builder"
 require_relative "./topic_subscriptions/topic_subscriptions_request_builder"
+require_relative "./warehouse_feed/warehouse_feed_request_builder"
 
 module Sphericon
   module Generated
@@ -61,6 +62,11 @@ module Sphericon
           # The topicSubscriptions property
           def topic_subscriptions
             Sphericon::Generated::Connections::Item::TopicSubscriptions::TopicSubscriptionsRequestBuilder.new(@path_parameters, @request_adapter)
+          end
+
+          # The warehouseFeed property
+          def warehouse_feed
+            Sphericon::Generated::Connections::Item::WarehouseFeed::WarehouseFeedRequestBuilder.new(@path_parameters, @request_adapter)
           end
 
           # Instantiates a new WithConnectionItemRequestBuilder and sets the default values.
