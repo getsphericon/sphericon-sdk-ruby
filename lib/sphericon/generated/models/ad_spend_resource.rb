@@ -105,7 +105,7 @@ module Sphericon
           @backing_store.set("impressions", value)
         end
 
-        # Where the row came from. Rows of two origins stand side by side
+        # Where the row came from. Rows of two origins stand side by side, unless a Connection replaces the others
         def origin
           @backing_store.get("origin")
         end

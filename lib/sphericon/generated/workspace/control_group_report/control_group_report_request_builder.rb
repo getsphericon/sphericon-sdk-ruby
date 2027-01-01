@@ -17,7 +17,7 @@ module Sphericon
             super(path_parameters, request_adapter, "{+baseurl}/workspace/control-group-report")
           end
 
-          # Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest's minus the Control group's) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
+          # Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest's minus the Control group's) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the app.
           # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
           # @return a Fiber of control_group_report
           def get(request_configuration = nil)
@@ -28,7 +28,7 @@ module Sphericon
             @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::ControlGroupReport.create_from_discriminator_value(pn) }, error_mapping)
           end
 
-          # Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest's minus the Control group's) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
+          # Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest's minus the Control group's) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the app.
           # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
           # @return a request_information
           def to_get_request_information(request_configuration = nil)

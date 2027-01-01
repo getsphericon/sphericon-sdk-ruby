@@ -5,7 +5,7 @@ require "microsoft_kiota_abstractions"
 module Sphericon
   module Generated
     module Models
-      # Composed type wrapper for classes AttributeLeaf, BirthdayLeaf, ChannelStateLeaf, CustomFieldLeaf, EngagementTrackingLeaf, EventLeaf, OrderLeaf, TagLeaf, WaitForEventCondition, WaitForEventPropertyLeaf
+      # Composed type wrapper for classes AttributeLeaf, BirthdayLeaf, ChannelStateLeaf, CustomFieldLeaf, EngagementTrackingLeaf, EventLeaf, OrderLeaf, SourceDetailLeaf, SourceLeaf, TagLeaf, WaitForEventCondition, WaitForEventPropertyLeaf
       class WaitForEventConditionNode
         include MicrosoftKiotaAbstractions::Parsable
         include MicrosoftKiotaAbstractions::BackedModel
@@ -76,6 +76,24 @@ module Sphericon
           @backing_store.set("OrderLeaf", value)
         end
 
+        # Composed type representation for type SourceDetailLeaf
+        def source_detail_leaf
+          @backing_store.get("SourceDetailLeaf")
+        end
+
+        def source_detail_leaf=(value)
+          @backing_store.set("SourceDetailLeaf", value)
+        end
+
+        # Composed type representation for type SourceLeaf
+        def source_leaf
+          @backing_store.get("SourceLeaf")
+        end
+
+        def source_leaf=(value)
+          @backing_store.set("SourceLeaf", value)
+        end
+
         # Composed type representation for type TagLeaf
         def tag_leaf
           @backing_store.get("TagLeaf")
@@ -131,6 +149,10 @@ module Sphericon
             result.event_leaf = Sphericon::Generated::Models::EventLeaf.new
           elsif mapping_value&.downcase == "order".downcase
             result.order_leaf = Sphericon::Generated::Models::OrderLeaf.new
+          elsif mapping_value&.downcase == "sourceDetail".downcase
+            result.source_detail_leaf = Sphericon::Generated::Models::SourceDetailLeaf.new
+          elsif mapping_value&.downcase == "source".downcase
+            result.source_leaf = Sphericon::Generated::Models::SourceLeaf.new
           elsif mapping_value&.downcase == "tag".downcase
             result.tag_leaf = Sphericon::Generated::Models::TagLeaf.new
           elsif mapping_value&.downcase == "group".downcase
@@ -145,6 +167,8 @@ module Sphericon
             result.engagement_tracking_leaf = Sphericon::Generated::Models::EngagementTrackingLeaf.new
             result.event_leaf = Sphericon::Generated::Models::EventLeaf.new
             result.order_leaf = Sphericon::Generated::Models::OrderLeaf.new
+            result.source_detail_leaf = Sphericon::Generated::Models::SourceDetailLeaf.new
+            result.source_leaf = Sphericon::Generated::Models::SourceLeaf.new
             result.tag_leaf = Sphericon::Generated::Models::TagLeaf.new
             result.wait_for_event_condition = Sphericon::Generated::Models::WaitForEventCondition.new
             result.wait_for_event_property_leaf = Sphericon::Generated::Models::WaitForEventPropertyLeaf.new
@@ -155,7 +179,7 @@ module Sphericon
         # The deserialization information for the current model
         # @return a i_dictionary
         def get_field_deserializers
-          return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@backing_store.get("AttributeLeaf"), @backing_store.get("BirthdayLeaf"), @backing_store.get("ChannelStateLeaf"), @backing_store.get("CustomFieldLeaf"), @backing_store.get("EngagementTrackingLeaf"), @backing_store.get("EventLeaf"), @backing_store.get("OrderLeaf"), @backing_store.get("TagLeaf"), @backing_store.get("WaitForEventCondition"), @backing_store.get("WaitForEventPropertyLeaf")) if @backing_store.get("AttributeLeaf") || @backing_store.get("BirthdayLeaf") || @backing_store.get("ChannelStateLeaf") || @backing_store.get("CustomFieldLeaf") || @backing_store.get("EngagementTrackingLeaf") || @backing_store.get("EventLeaf") || @backing_store.get("OrderLeaf") || @backing_store.get("TagLeaf") || @backing_store.get("WaitForEventCondition") || @backing_store.get("WaitForEventPropertyLeaf")
+          return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@backing_store.get("AttributeLeaf"), @backing_store.get("BirthdayLeaf"), @backing_store.get("ChannelStateLeaf"), @backing_store.get("CustomFieldLeaf"), @backing_store.get("EngagementTrackingLeaf"), @backing_store.get("EventLeaf"), @backing_store.get("OrderLeaf"), @backing_store.get("SourceDetailLeaf"), @backing_store.get("SourceLeaf"), @backing_store.get("TagLeaf"), @backing_store.get("WaitForEventCondition"), @backing_store.get("WaitForEventPropertyLeaf")) if @backing_store.get("AttributeLeaf") || @backing_store.get("BirthdayLeaf") || @backing_store.get("ChannelStateLeaf") || @backing_store.get("CustomFieldLeaf") || @backing_store.get("EngagementTrackingLeaf") || @backing_store.get("EventLeaf") || @backing_store.get("OrderLeaf") || @backing_store.get("SourceDetailLeaf") || @backing_store.get("SourceLeaf") || @backing_store.get("TagLeaf") || @backing_store.get("WaitForEventCondition") || @backing_store.get("WaitForEventPropertyLeaf")
 
           {}
         end
@@ -166,7 +190,7 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
-          composed_values = [@backing_store.get("AttributeLeaf"), @backing_store.get("BirthdayLeaf"), @backing_store.get("ChannelStateLeaf"), @backing_store.get("CustomFieldLeaf"), @backing_store.get("EngagementTrackingLeaf"), @backing_store.get("EventLeaf"), @backing_store.get("OrderLeaf"), @backing_store.get("TagLeaf"), @backing_store.get("WaitForEventCondition"), @backing_store.get("WaitForEventPropertyLeaf")].compact
+          composed_values = [@backing_store.get("AttributeLeaf"), @backing_store.get("BirthdayLeaf"), @backing_store.get("ChannelStateLeaf"), @backing_store.get("CustomFieldLeaf"), @backing_store.get("EngagementTrackingLeaf"), @backing_store.get("EventLeaf"), @backing_store.get("OrderLeaf"), @backing_store.get("SourceDetailLeaf"), @backing_store.get("SourceLeaf"), @backing_store.get("TagLeaf"), @backing_store.get("WaitForEventCondition"), @backing_store.get("WaitForEventPropertyLeaf")].compact
           writer.write_object_value(nil, *composed_values) unless composed_values.empty?
         end
       end

@@ -67,7 +67,7 @@ module Sphericon
           @backing_store.set("email", value)
         end
 
-        # The evidence of the email consent the contact's address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does, which a workspacerequiring confirmed opt-in needs to mail it. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails
+        # The evidence of the email consent the contact's address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does. It verifiesno address: that is `emailVerified`. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails
         def email_consent
           @backing_store.get("emailConsent")
         end

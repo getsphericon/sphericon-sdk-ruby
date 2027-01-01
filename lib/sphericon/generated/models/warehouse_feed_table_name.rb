@@ -11,7 +11,8 @@ module Sphericon
         Orders: "orders",
         Order_movements: "order_movements",
         Broadcasts: "broadcasts",
-        Automations: "automations"
+        Automations: "automations",
+        Ad_spend: "ad_spend"
       }.freeze
     end
   end

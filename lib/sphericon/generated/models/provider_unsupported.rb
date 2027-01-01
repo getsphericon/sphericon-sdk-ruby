@@ -23,7 +23,7 @@ module Sphericon
         # Stores model information.
         attr_accessor :backing_store
 
-        # Why the app cannot take a Provider's setup schema; the console words each itself.
+        # Why the app cannot take a Provider's setup schema; its page words each itself.
         def problem
           @backing_store.get("problem")
         end

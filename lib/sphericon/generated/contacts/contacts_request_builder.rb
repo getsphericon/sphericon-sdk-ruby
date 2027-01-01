@@ -54,7 +54,7 @@ module Sphericon
         # Create a Contact
         # @param body Request body for creating a contact
         # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
-        # @return a Fiber of contact_resource
+        # @return a Fiber of created_contact
         def post(body, request_configuration = nil)
           raise StandardError, "body cannot be null" if body.nil?
 
@@ -62,7 +62,7 @@ module Sphericon
           error_mapping = {}
           error_mapping["429"] = ->(pn) { Sphericon::Generated::Models::ProblemDetails.create_from_discriminator_value(pn) }
           error_mapping["XXX"] = ->(pn) { Sphericon::Generated::Models::ProblemDetails.create_from_discriminator_value(pn) }
-          @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::ContactResource.create_from_discriminator_value(pn) }, error_mapping)
+          @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::CreatedContact.create_from_discriminator_value(pn) }, error_mapping)
         end
 
         # List Contacts, a page at a time

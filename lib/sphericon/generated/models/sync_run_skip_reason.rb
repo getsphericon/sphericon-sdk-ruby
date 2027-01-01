@@ -9,7 +9,8 @@ module Sphericon
         Phone_invalid: "phone_invalid",
         Data_invalid: "data_invalid",
         Record_unreadable: "record_unreadable",
-        Record_unsupported: "record_unsupported"
+        Record_unsupported: "record_unsupported",
+        Order_conflict: "order_conflict"
       }.freeze
     end
   end

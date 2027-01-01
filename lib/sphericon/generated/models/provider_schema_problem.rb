@@ -3,7 +3,7 @@
 module Sphericon
   module Generated
     module Models
-      # Why the app cannot take a Provider's setup schema; the console words each itself.
+      # Why the app cannot take a Provider's setup schema; its page words each itself.
       ProviderSchemaProblem = {
         DoesNotCompile: "doesNotCompile",
         TooLarge: "tooLarge",

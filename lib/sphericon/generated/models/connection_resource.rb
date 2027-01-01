@@ -158,6 +158,24 @@ module Sphericon
           @backing_store.set("status", value)
         end
 
+        # Since when an Owner or Admin vouches for the subscribers of this service (ADR 0428): their email addresses count as verified, of those whose consent is recorded. Null while nobody does. Set in the app
+        def subscribers_vouched_since
+          @backing_store.get("subscribersVouchedSince")
+        end
+
+        def subscribers_vouched_since=(value)
+          @backing_store.set("subscribersVouchedSince", value)
+        end
+
+        # Since when the deals won in this CRM are counted as Orders (ADR 0426): one won earlier makes none, whenever it is reported. Null while they are not counted
+        def won_deals_counted_since
+          @backing_store.get("wonDealsCountedSince")
+        end
+
+        def won_deals_counted_since=(value)
+          @backing_store.set("wonDealsCountedSince", value)
+        end
+
         # Instantiates a new ConnectionResource and sets the default values.
         # @return a void
         def initialize
@@ -192,7 +210,9 @@ module Sphericon
             "revision" => ->(n) { @backing_store.set("revision", n.get_number_value) },
             "settingsVersion" => ->(n) { @backing_store.set("settingsVersion", n.get_number_value) },
             "standing" => ->(n) { @backing_store.set("standing", n.get_object_value(->(pn) { Sphericon::Generated::Models::ConnectionStanding.create_from_discriminator_value(pn) })) },
-            "status" => ->(n) { @backing_store.set("status", n.get_enum_value(Sphericon::Generated::Models::ConnectionStatus)) }
+            "status" => ->(n) { @backing_store.set("status", n.get_enum_value(Sphericon::Generated::Models::ConnectionStatus)) },
+            "subscribersVouchedSince" => ->(n) { @backing_store.set("subscribersVouchedSince", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
+            "wonDealsCountedSince" => ->(n) { @backing_store.set("wonDealsCountedSince", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) }
           }
         end
 
@@ -217,6 +237,8 @@ module Sphericon
           writer.write_number_value("settingsVersion", @backing_store.get("settingsVersion"))
           writer.write_object_value("standing", @backing_store.get("standing"))
           writer.write_enum_value("status", @backing_store.get("status"))
+          writer.write_object_value("subscribersVouchedSince", @backing_store.get("subscribersVouchedSince"))
+          writer.write_object_value("wonDealsCountedSince", @backing_store.get("wonDealsCountedSince"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end
       end

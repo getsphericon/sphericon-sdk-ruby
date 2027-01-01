@@ -22,6 +22,15 @@ module Sphericon
         # Stores model information.
         attr_accessor :backing_store
 
+        # Count the deals won in this CRM from now on as Orders, which messages may then be credited with; one that leaves Won cancels its Order. False makes no more of them and removes none; omit to keep. True is refused for a Provider that reports no won deals
+        def count_won_deals
+          @backing_store.get("countWonDeals")
+        end
+
+        def count_won_deals=(value)
+          @backing_store.set("countWonDeals", value)
+        end
+
         # Provider limit: most messages per rolling 24 hours (1 to 100 000 000) for every Integration through the Connection together; null clears the limit, omit to keep
         def max_per_day
           @backing_store.get("maxPerDay")
@@ -69,6 +78,7 @@ module Sphericon
         def get_field_deserializers
           {
             "authorization" => ->(n) { @backing_store.set("authorization", n.get_object_value(->(pn) { Sphericon::Generated::Models::ConnectionSettings.create_from_discriminator_value(pn) })) },
+            "countWonDeals" => ->(n) { @backing_store.set("countWonDeals", n.get_boolean_value) },
             "maxPerDay" => ->(n) { @backing_store.set("maxPerDay", n.get_object_value(->(pn) { Sphericon::Generated::Models::MaxPerDay.create_from_discriminator_value(pn) })) },
             "maxPerSecond" => ->(n) { @backing_store.set("maxPerSecond", n.get_object_value(->(pn) { Sphericon::Generated::Models::MaxPerSecond.create_from_discriminator_value(pn) })) },
             "name" => ->(n) { @backing_store.set("name", n.get_string_value) }
@@ -82,6 +92,7 @@ module Sphericon
           raise StandardError, "writer cannot be null" if writer.nil?
 
           writer.write_object_value("authorization", @backing_store.get("authorization"))
+          writer.write_boolean_value("countWonDeals", @backing_store.get("countWonDeals"))
           writer.write_object_value("maxPerDay", @backing_store.get("maxPerDay"))
           writer.write_object_value("maxPerSecond", @backing_store.get("maxPerSecond"))
           writer.write_string_value("name", @backing_store.get("name"))

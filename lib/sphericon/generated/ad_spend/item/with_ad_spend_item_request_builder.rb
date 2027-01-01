@@ -17,7 +17,7 @@ module Sphericon
             super(path_parameters, request_adapter, "{+baseurl}/ad-spend/{adSpendId}")
           end
 
-          # Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the console
+          # Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the app
           # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
           # @return a Fiber of void
           def delete(request_configuration = nil)
@@ -28,7 +28,7 @@ module Sphericon
             @request_adapter.send_no_response_content_async(request_info, error_mapping)
           end
 
-          # Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the console
+          # Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the app
           # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
           # @return a request_information
           def to_delete_request_information(request_configuration = nil)

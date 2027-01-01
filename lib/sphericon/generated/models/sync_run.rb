@@ -59,7 +59,7 @@ module Sphericon
           @backing_store.set("id", value)
         end
 
-        # What runs: a Member's import, the schedule's reconciliation, or a load of a Warehouse feed.
+        # What runs: a Member's import, the schedule's reconciliation, a load of a Warehouse feed, or a read of ad spend.
         def kind
           @backing_store.get("kind")
         end

@@ -21,6 +21,15 @@ module Sphericon
           @backing_store.set("AdditionalData", value)
         end
 
+        # The automationId property
+        def automation_id
+          @backing_store.get("automationId")
+        end
+
+        def automation_id=(value)
+          @backing_store.set("automationId", value)
+        end
+
         # Stores model information.
         attr_accessor :backing_store
 
@@ -60,6 +69,24 @@ module Sphericon
           @backing_store.set("phone", value)
         end
 
+        # The Sending source the person returned to
+        def source
+          @backing_store.get("source")
+        end
+
+        def source=(value)
+          @backing_store.set("source", value)
+        end
+
+        # The topicId property
+        def topic_id
+          @backing_store.get("topicId")
+        end
+
+        def topic_id=(value)
+          @backing_store.set("topicId", value)
+        end
+
         # How the person returned
         def via
           @backing_store.get("via")
@@ -89,10 +116,13 @@ module Sphericon
         # @return a i_dictionary
         def get_field_deserializers
           {
+            "automationId" => ->(n) { @backing_store.set("automationId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
             "contactId" => ->(n) { @backing_store.set("contactId", n.get_string_value) },
             "email" => ->(n) { @backing_store.set("email", n.get_object_value(->(pn) { Sphericon::Generated::Models::WhatsappResubscribedWebhookDataEmail.create_from_discriminator_value(pn) })) },
             "observedAt" => ->(n) { @backing_store.set("observedAt", n.get_date_time_value) },
             "phone" => ->(n) { @backing_store.set("phone", n.get_string_value) },
+            "source" => ->(n) { @backing_store.set("source", n.get_enum_value(Sphericon::Generated::Models::SendingSourceKind)) },
+            "topicId" => ->(n) { @backing_store.set("topicId", n.get_object_value(->(pn) { Sphericon::Generated::Models::EntityId.create_from_discriminator_value(pn) })) },
             "via" => ->(n) { @backing_store.set("via", n.get_string_value) }
           }
         end
@@ -103,10 +133,13 @@ module Sphericon
         def serialize(writer)
           raise StandardError, "writer cannot be null" if writer.nil?
 
+          writer.write_object_value("automationId", @backing_store.get("automationId"))
           writer.write_string_value("contactId", @backing_store.get("contactId"))
           writer.write_object_value("email", @backing_store.get("email"))
           writer.write_date_time_value("observedAt", @backing_store.get("observedAt"))
           writer.write_string_value("phone", @backing_store.get("phone"))
+          writer.write_enum_value("source", @backing_store.get("source"))
+          writer.write_object_value("topicId", @backing_store.get("topicId"))
           writer.write_string_value("via", @backing_store.get("via"))
           writer.write_additional_data(@backing_store.get("AdditionalData"))
         end

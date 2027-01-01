@@ -23,7 +23,7 @@ module Sphericon
         # Stores model information.
         attr_accessor :backing_store
 
-        # Whether a Consent statement (ADR 0268) is still required before marketing email is armed:true while the Instance asks for one, the Workspace does not require confirmed opt-in and noperson has stated, in the console's Workspace settings, that its list agreed to receive itsmarketing. While true, Schedule and Send of an email Broadcast and Publish of an Automation withan email send step are a 409 consent_statement_required. Read-only: only a person states it.
+        # Whether a Consent statement (ADR 0268) is still required before marketing email is armed:true while the Instance asks for one and no person has stated, in the app's Workspace settings, that its list agreed to receive itsmarketing. While true, Schedule and Send of an email Broadcast and Publish of an Automation withan email send step are a 409 consent_statement_required. Read-only: only a person states it.
         def consent_statement_required
           @backing_store.get("consentStatementRequired")
         end
@@ -32,13 +32,22 @@ module Sphericon
           @backing_store.set("consentStatementRequired", value)
         end
 
-        # The Engagement tracking default (ADR 0120): whether a Destination with no Engagement trackingconsent recorded has its opens and clicks tracked. Read-only: only a person changes it, in theconsole's Workspace settings.
+        # The Engagement tracking default (ADR 0120): whether a Destination with no Engagement trackingconsent recorded has its opens and clicks tracked. Read-only: only a person changes it, in theapp's Workspace settings.
         def engagement_tracking_default
           @backing_store.get("engagementTrackingDefault")
         end
 
         def engagement_tracking_default=(value)
           @backing_store.set("engagementTrackingDefault", value)
+        end
+
+        # The hostnames that are never a source of a contact, each with its subdomains, beside the commonpayment and sign-in pages, the visited site's own domain and `linkIdentityHosts` (ADR 0425).Read-only: only a person changes them, in the app's tracking settings.
+        def excluded_referrers
+          @backing_store.get("excludedReferrers")
+        end
+
+        def excluded_referrers=(value)
+          @backing_store.set("excludedReferrers", value)
         end
 
         # The Workspace id: its short opaque public address
@@ -50,7 +59,7 @@ module Sphericon
           @backing_store.set("id", value)
         end
 
-        # Whether the click of a tracked link adds a Link identity token to a destination on one of`linkIdentityHosts` (ADR 0160), so the tracker there binds the anonymous visitor to therecipient's contact. Read-only: only a person changes it, in the console's tracking settings.
+        # Whether the click of a tracked link adds a Link identity token to a destination on one of`linkIdentityHosts` (ADR 0160), so the tracker there binds the anonymous visitor to therecipient's contact. Read-only: only a person changes it, in the app's tracking settings.
         def link_identity_enabled
           @backing_store.get("linkIdentityEnabled")
         end
@@ -77,7 +86,7 @@ module Sphericon
           @backing_store.set("name", value)
         end
 
-        # The physical postal address printed in the footer of every marketing email (ADR 0156); nullwhile the Workspace has none, and then Schedule of an email Broadcast and Publish of anAutomation with an email send step are a 409 postal_address_required. Read-only: only a personsets it, in the console's Workspace settings.
+        # The physical postal address printed in the footer of every marketing email (ADR 0156); nullwhile the Workspace has none, and then Schedule of an email Broadcast and Publish of anAutomation with an email send step are a 409 postal_address_required. Read-only: only a personsets it, in the app's Workspace settings.
         def postal_address
           @backing_store.get("postalAddress")
         end
@@ -86,13 +95,13 @@ module Sphericon
           @backing_store.set("postalAddress", value)
         end
 
-        # Whether email reaches an address only once it holds a Confirmation (confirmed opt-in, ADR0013); off, email is single opt-in by the Workspace's choice. Read-only: only a person turns iton, in the console's Workspace settings, affirming that the current mailable list consented.
-        def require_confirmed_opt_in
-          @backing_store.get("requireConfirmedOptIn")
+        # Whether marketing email goes only to a Verified address (`emailVerified` of the contact, ADR0428): an address that is not is skipped with `address_not_verified`. Off, no address is held backfor being unverified. On in a new Workspace. Read-only: only a person changes it, in the app's Workspace settings.
+        def require_verified_address
+          @backing_store.get("requireVerifiedAddress")
         end
 
-        def require_confirmed_opt_in=(value)
-          @backing_store.set("requireConfirmedOptIn", value)
+        def require_verified_address=(value)
+          @backing_store.set("requireVerifiedAddress", value)
         end
 
         # The revision of the Workspace this answer shows (ADR 0119)
@@ -144,12 +153,13 @@ module Sphericon
           {
             "consentStatementRequired" => ->(n) { @backing_store.set("consentStatementRequired", n.get_boolean_value) },
             "engagementTrackingDefault" => ->(n) { @backing_store.set("engagementTrackingDefault", n.get_enum_value(Sphericon::Generated::Models::EngagementTrackingDecision)) },
+            "excludedReferrers" => ->(n) { @backing_store.set("excludedReferrers", n.get_collection_of_primitive_values(String)) },
             "id" => ->(n) { @backing_store.set("id", n.get_string_value) },
             "linkIdentityEnabled" => ->(n) { @backing_store.set("linkIdentityEnabled", n.get_boolean_value) },
             "linkIdentityHosts" => ->(n) { @backing_store.set("linkIdentityHosts", n.get_collection_of_primitive_values(String)) },
             "name" => ->(n) { @backing_store.set("name", n.get_string_value) },
             "postalAddress" => ->(n) { @backing_store.set("postalAddress", n.get_object_value(->(pn) { Sphericon::Generated::Models::PostalAddress.create_from_discriminator_value(pn) })) },
-            "requireConfirmedOptIn" => ->(n) { @backing_store.set("requireConfirmedOptIn", n.get_boolean_value) },
+            "requireVerifiedAddress" => ->(n) { @backing_store.set("requireVerifiedAddress", n.get_boolean_value) },
             "revision" => ->(n) { @backing_store.set("revision", n.get_number_value) },
             "sendCap" => ->(n) { @backing_store.set("sendCap", n.get_object_value(->(pn) { Sphericon::Generated::Models::SendCap.create_from_discriminator_value(pn) })) },
             "timezone" => ->(n) { @backing_store.set("timezone", n.get_string_value) }
@@ -164,12 +174,13 @@ module Sphericon
 
           writer.write_boolean_value("consentStatementRequired", @backing_store.get("consentStatementRequired"))
           writer.write_enum_value("engagementTrackingDefault", @backing_store.get("engagementTrackingDefault"))
+          writer.write_collection_of_primitive_values("excludedReferrers", @backing_store.get("excludedReferrers"))
           writer.write_string_value("id", @backing_store.get("id"))
           writer.write_boolean_value("linkIdentityEnabled", @backing_store.get("linkIdentityEnabled"))
           writer.write_collection_of_primitive_values("linkIdentityHosts", @backing_store.get("linkIdentityHosts"))
           writer.write_string_value("name", @backing_store.get("name"))
           writer.write_object_value("postalAddress", @backing_store.get("postalAddress"))
-          writer.write_boolean_value("requireConfirmedOptIn", @backing_store.get("requireConfirmedOptIn"))
+          writer.write_boolean_value("requireVerifiedAddress", @backing_store.get("requireVerifiedAddress"))
           writer.write_number_value("revision", @backing_store.get("revision"))
           writer.write_object_value("sendCap", @backing_store.get("sendCap"))
           writer.write_string_value("timezone", @backing_store.get("timezone"))

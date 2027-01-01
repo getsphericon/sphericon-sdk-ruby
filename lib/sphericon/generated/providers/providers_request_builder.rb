@@ -16,7 +16,7 @@ module Sphericon
           super(path_parameters, request_adapter, "{+baseurl}/providers")
         end
 
-        # Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the console.
+        # Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the app.
         # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
         # @return a Fiber of provider_catalog_list
         def get(request_configuration = nil)
@@ -27,7 +27,7 @@ module Sphericon
           @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::ProviderCatalogList.create_from_discriminator_value(pn) }, error_mapping)
         end
 
-        # Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the console.
+        # Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the app.
         # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
         # @return a request_information
         def to_get_request_information(request_configuration = nil)

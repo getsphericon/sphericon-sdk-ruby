@@ -41,7 +41,7 @@ module Sphericon
               @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::OrganizationWorkspacePage.create_from_discriminator_value(pn) }, error_mapping)
             end
 
-            # Create a Workspace in the Organization, by the rules of the console. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token's secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
+            # Create a Workspace in the Organization, by the rules of the app. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token's secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
             # @param body A Workspace to create in the Organization
             # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
             # @return a Fiber of created_organization_workspace
@@ -72,7 +72,7 @@ module Sphericon
               request_info
             end
 
-            # Create a Workspace in the Organization, by the rules of the console. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token's secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
+            # Create a Workspace in the Organization, by the rules of the app. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token's secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
             # @param body A Workspace to create in the Organization
             # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
             # @return a request_information

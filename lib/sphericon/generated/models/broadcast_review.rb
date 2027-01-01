@@ -41,6 +41,15 @@ module Sphericon
           @backing_store.set("hosts", value)
         end
 
+        # How many contacts of the segment are left out of `recipients` for one reason alone: their email address is not a Verified address (ADR 0428). A contact left out for an earlier reason, such as an opt-out, is not in it. Absent when nobody is, and on a channel other than email
+        def left_out_unverified
+          @backing_store.get("leftOutUnverified")
+        end
+
+        def left_out_unverified=(value)
+          @backing_store.set("leftOutUnverified", value)
+        end
+
         # The recipients the broadcast would take now, the count Schedule answers (ADR 0149): absent while no audience is chosen or the audience cannot be counted
         def recipients
           @backing_store.get("recipients")
@@ -135,6 +144,7 @@ module Sphericon
           {
             "authors" => ->(n) { @backing_store.set("authors", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::Author.create_from_discriminator_value(pn) })) },
             "hosts" => ->(n) { @backing_store.set("hosts", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ReviewHost.create_from_discriminator_value(pn) })) },
+            "leftOutUnverified" => ->(n) { @backing_store.set("leftOutUnverified", n.get_number_value) },
             "recipients" => ->(n) { @backing_store.set("recipients", n.get_number_value) },
             "refusals" => ->(n) { @backing_store.set("refusals", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ReviewRefusal.create_from_discriminator_value(pn) })) },
             "revision" => ->(n) { @backing_store.set("revision", n.get_number_value) },
@@ -154,6 +164,7 @@ module Sphericon
 
           writer.write_collection_of_object_values("authors", @backing_store.get("authors"))
           writer.write_collection_of_object_values("hosts", @backing_store.get("hosts"))
+          writer.write_number_value("leftOutUnverified", @backing_store.get("leftOutUnverified"))
           writer.write_number_value("recipients", @backing_store.get("recipients"))
           writer.write_collection_of_object_values("refusals", @backing_store.get("refusals"))
           writer.write_number_value("revision", @backing_store.get("revision"))

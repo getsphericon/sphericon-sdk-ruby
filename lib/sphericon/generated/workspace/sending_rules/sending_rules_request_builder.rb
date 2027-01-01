@@ -17,7 +17,7 @@ module Sphericon
             super(path_parameters, request_adapter, "{+baseurl}/workspace/sending-rules")
           end
 
-          # Read the Workspace's sending rules (ADR 0134, ADR 0137), to explain a marketing message thatwaits or is skipped: a Frequency cap limits the marketing messages one Destination receives perperiod, and a Sending window the hours a marketing text goes out in the recipient's local time.Read-only: only a person changes them, in the console's Workspace settings.
+          # Read the Workspace's sending rules (ADR 0134, ADR 0137), to explain a marketing message thatwaits or is skipped: a Frequency cap limits the marketing messages one Destination receives perperiod, and a Sending window the hours a marketing text goes out in the recipient's local time.Read-only: only a person changes them, in the app's Workspace settings.
           # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
           # @return a Fiber of sending_rules
           def get(request_configuration = nil)
@@ -28,7 +28,7 @@ module Sphericon
             @request_adapter.send_async(request_info, ->(pn) { Sphericon::Generated::Models::SendingRules.create_from_discriminator_value(pn) }, error_mapping)
           end
 
-          # Read the Workspace's sending rules (ADR 0134, ADR 0137), to explain a marketing message thatwaits or is skipped: a Frequency cap limits the marketing messages one Destination receives perperiod, and a Sending window the hours a marketing text goes out in the recipient's local time.Read-only: only a person changes them, in the console's Workspace settings.
+          # Read the Workspace's sending rules (ADR 0134, ADR 0137), to explain a marketing message thatwaits or is skipped: a Frequency cap limits the marketing messages one Destination receives perperiod, and a Sending window the hours a marketing text goes out in the recipient's local time.Read-only: only a person changes them, in the app's Workspace settings.
           # @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
           # @return a request_information
           def to_get_request_information(request_configuration = nil)

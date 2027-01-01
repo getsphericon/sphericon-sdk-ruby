@@ -23,7 +23,7 @@ module Sphericon
         # Stores model information.
         attr_accessor :backing_store
 
-        # What a check or a sender's setting found wrong, from a closed set the console words itself from the code and the title of the property.
+        # What a check or a sender's setting found wrong, from a closed set the app's page words itself from the code and the title of the property.
         def code
           @backing_store.get("code")
         end

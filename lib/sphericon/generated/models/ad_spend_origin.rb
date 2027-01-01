@@ -7,7 +7,8 @@ module Sphericon
       AdSpendOrigin = {
         File: "file",
         Api: "api",
-        Manual: "manual"
+        Manual: "manual",
+        Connection: "connection"
       }.freeze
     end
   end

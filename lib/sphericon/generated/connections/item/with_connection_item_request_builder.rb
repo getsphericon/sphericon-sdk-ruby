@@ -2,6 +2,7 @@
 
 require "microsoft_kiota_abstractions"
 require_relative "../../models/models"
+require_relative "./ad_spend_reading/ad_spend_reading_request_builder"
 require_relative "./authorization/authorization_request_builder"
 require_relative "./business_event_deliveries/business_event_deliveries_request_builder"
 require_relative "./checks/checks_request_builder"
@@ -19,6 +20,11 @@ module Sphericon
       module Item
         # Builds and executes requests for operations under #connections#{connectionId}
         class WithConnectionItemRequestBuilder < MicrosoftKiotaAbstractions::BaseRequestBuilder
+          # The adSpendReading property
+          def ad_spend_reading
+            Sphericon::Generated::Connections::Item::AdSpendReading::AdSpendReadingRequestBuilder.new(@path_parameters, @request_adapter)
+          end
+
           # The authorization property
           def authorization
             Sphericon::Generated::Connections::Item::Authorization::AuthorizationRequestBuilder.new(@path_parameters, @request_adapter)

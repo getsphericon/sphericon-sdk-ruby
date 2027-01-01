@@ -59,6 +59,24 @@ module Sphericon
           @backing_store.set("events", value)
         end
 
+        # What brought the person first; `null` when it is unknown
+        def first_source
+          @backing_store.get("firstSource")
+        end
+
+        def first_source=(value)
+          @backing_store.set("firstSource", value)
+        end
+
+        # What brought the person last, a direct visit only when there is nothing else; `null` when it is unknown
+        def last_source
+          @backing_store.get("lastSource")
+        end
+
+        def last_source=(value)
+          @backing_store.set("lastSource", value)
+        end
+
         # Delivery metadata of messages sent to the contact's addresses
         def outbound_messages
           @backing_store.get("outboundMessages")
@@ -137,6 +155,8 @@ module Sphericon
             "confirmations" => ->(n) { @backing_store.set("confirmations", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportConfirmation.create_from_discriminator_value(pn) })) },
             "contact" => ->(n) { @backing_store.set("contact", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContact.create_from_discriminator_value(pn) })) },
             "events" => ->(n) { @backing_store.set("events", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportEvent.create_from_discriminator_value(pn) })) },
+            "firstSource" => ->(n) { @backing_store.set("firstSource", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactSource.create_from_discriminator_value(pn) })) },
+            "lastSource" => ->(n) { @backing_store.set("lastSource", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactSource.create_from_discriminator_value(pn) })) },
             "outboundMessages" => ->(n) { @backing_store.set("outboundMessages", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportOutboundMessage.create_from_discriminator_value(pn) })) },
             "suppressions" => ->(n) { @backing_store.set("suppressions", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportSuppression.create_from_discriminator_value(pn) })) },
             "tags" => ->(n) { @backing_store.set("tags", n.get_collection_of_object_values(->(pn) { Sphericon::Generated::Models::ContactExportTag.create_from_discriminator_value(pn) })) },
@@ -156,6 +176,8 @@ module Sphericon
           writer.write_collection_of_object_values("confirmations", @backing_store.get("confirmations"))
           writer.write_object_value("contact", @backing_store.get("contact"))
           writer.write_collection_of_object_values("events", @backing_store.get("events"))
+          writer.write_object_value("firstSource", @backing_store.get("firstSource"))
+          writer.write_object_value("lastSource", @backing_store.get("lastSource"))
           writer.write_collection_of_object_values("outboundMessages", @backing_store.get("outboundMessages"))
           writer.write_collection_of_object_values("suppressions", @backing_store.get("suppressions"))
           writer.write_collection_of_object_values("tags", @backing_store.get("tags"))

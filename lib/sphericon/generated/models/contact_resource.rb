@@ -105,6 +105,15 @@ module Sphericon
           @backing_store.set("firstName", value)
         end
 
+        # What brought the contact first: its earliest visit seen or ad lead, a direct visit included. Nullwhen unknown: no visit or lead was seen, as of an imported contact or one that refused tracking, which is not `direct`
+        def first_source
+          @backing_store.get("firstSource")
+        end
+
+        def first_source=(value)
+          @backing_store.set("firstSource", value)
+        end
+
         # Unique identifier
         def id
           @backing_store.get("id")
@@ -121,6 +130,15 @@ module Sphericon
 
         def last_name=(value)
           @backing_store.set("lastName", value)
+        end
+
+        # What brought the contact last: its latest visit or ad lead that was not direct, and a direct one onlywhen there is no other. Null when unknown. A change of the sources alone does not move `updatedAt` or `revision`
+        def last_source
+          @backing_store.get("lastSource")
+        end
+
+        def last_source=(value)
+          @backing_store.set("lastSource", value)
         end
 
         # BCP 47 language tag of the language the contact reads in
@@ -206,8 +224,10 @@ module Sphericon
             "email" => ->(n) { @backing_store.set("email", n.get_object_value(->(pn) { Sphericon::Generated::Models::EmailAddress.create_from_discriminator_value(pn) })) },
             "emailVerified" => ->(n) { @backing_store.set("emailVerified", n.get_boolean_value) },
             "firstName" => ->(n) { @backing_store.set("firstName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactName.create_from_discriminator_value(pn) })) },
+            "firstSource" => ->(n) { @backing_store.set("firstSource", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactSource.create_from_discriminator_value(pn) })) },
             "id" => ->(n) { @backing_store.set("id", n.get_string_value) },
             "lastName" => ->(n) { @backing_store.set("lastName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactName.create_from_discriminator_value(pn) })) },
+            "lastSource" => ->(n) { @backing_store.set("lastSource", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactSource.create_from_discriminator_value(pn) })) },
             "locale" => ->(n) { @backing_store.set("locale", n.get_object_value(->(pn) { Sphericon::Generated::Models::LocaleTag.create_from_discriminator_value(pn) })) },
             "phone" => ->(n) { @backing_store.set("phone", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactResourcePhone.create_from_discriminator_value(pn) })) },
             "revision" => ->(n) { @backing_store.set("revision", n.get_number_value) },
@@ -232,8 +252,10 @@ module Sphericon
           writer.write_object_value("email", @backing_store.get("email"))
           writer.write_boolean_value("emailVerified", @backing_store.get("emailVerified"))
           writer.write_object_value("firstName", @backing_store.get("firstName"))
+          writer.write_object_value("firstSource", @backing_store.get("firstSource"))
           writer.write_string_value("id", @backing_store.get("id"))
           writer.write_object_value("lastName", @backing_store.get("lastName"))
+          writer.write_object_value("lastSource", @backing_store.get("lastSource"))
           writer.write_object_value("locale", @backing_store.get("locale"))
           writer.write_object_value("phone", @backing_store.get("phone"))
           writer.write_number_value("revision", @backing_store.get("revision"))

@@ -105,7 +105,7 @@ module Sphericon
           @backing_store.set("mailboxProvider", value)
         end
 
-        # The affected object, null when the console's item has no individual object.
+        # The affected object, null when the app's item has no individual object.
         def object
           @backing_store.get("object")
         end

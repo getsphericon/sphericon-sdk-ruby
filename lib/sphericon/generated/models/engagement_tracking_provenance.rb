@@ -8,7 +8,8 @@ module Sphericon
         Page: "page",
         Manual: "manual",
         Imported: "imported",
-        Onsite_form: "onsite_form"
+        Onsite_form: "onsite_form",
+        Merge: "merge"
       }.freeze
     end
   end

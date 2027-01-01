@@ -105,6 +105,15 @@ module Sphericon
           @backing_store.set("emailVerifiedAt", value)
         end
 
+        # Whether the person confirmed it through a link of a Captured message: it then counts only for sends that a Test inbox captures
+        def email_verified_captured
+          @backing_store.get("emailVerifiedCaptured")
+        end
+
+        def email_verified_captured=(value)
+          @backing_store.set("emailVerifiedCaptured", value)
+        end
+
         # How the email address was verified; null while it is not
         def email_verified_via
           @backing_store.get("emailVerifiedVia")
@@ -215,6 +224,7 @@ module Sphericon
             "customFields" => ->(n) { @backing_store.set("customFields", n.get_object_value(->(pn) { Sphericon::Generated::Models::JsonObject.create_from_discriminator_value(pn) })) },
             "email" => ->(n) { @backing_store.set("email", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactEmail.create_from_discriminator_value(pn) })) },
             "emailVerifiedAt" => ->(n) { @backing_store.set("emailVerifiedAt", n.get_object_value(->(pn) { Sphericon::Generated::Models::Timestamp.create_from_discriminator_value(pn) })) },
+            "emailVerifiedCaptured" => ->(n) { @backing_store.set("emailVerifiedCaptured", n.get_boolean_value) },
             "emailVerifiedVia" => ->(n) { @backing_store.set("emailVerifiedVia", n.get_enum_value(Sphericon::Generated::Models::EmailVerifiedVia)) },
             "firstName" => ->(n) { @backing_store.set("firstName", n.get_object_value(->(pn) { Sphericon::Generated::Models::ContactExportContactFirstName.create_from_discriminator_value(pn) })) },
             "id" => ->(n) { @backing_store.set("id", n.get_string_value) },
@@ -242,6 +252,7 @@ module Sphericon
           writer.write_object_value("customFields", @backing_store.get("customFields"))
           writer.write_object_value("email", @backing_store.get("email"))
           writer.write_object_value("emailVerifiedAt", @backing_store.get("emailVerifiedAt"))
+          writer.write_boolean_value("emailVerifiedCaptured", @backing_store.get("emailVerifiedCaptured"))
           writer.write_enum_value("emailVerifiedVia", @backing_store.get("emailVerifiedVia"))
           writer.write_object_value("firstName", @backing_store.get("firstName"))
           writer.write_string_value("id", @backing_store.get("id"))
