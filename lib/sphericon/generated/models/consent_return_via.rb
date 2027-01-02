@@ -8,6 +8,7 @@ module Sphericon
         Confirmation: "confirmation",
         Page: "page",
         Api: "api",
+        Account: "account",
         Start: "start",
         Unblock: "unblock"
       }.freeze

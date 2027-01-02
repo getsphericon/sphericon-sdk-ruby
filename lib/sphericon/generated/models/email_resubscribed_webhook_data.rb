@@ -78,7 +78,7 @@ module Sphericon
           @backing_store.set("topicId", value)
         end
 
-        # How it returned: `confirmation`, `page` for the Preference page, or `api` where the customer's server lifted an opt-out it recorded (ADR 0270)
+        # How it returned: `confirmation`, `page` for the Preference page, `api` where the customer's server lifted an opt-out it recorded (ADR 0270), or `account` where a User of the Instance agreed to the operator's mailings again in their account settings (ADR 0231)
         def via
           @backing_store.get("via")
         end

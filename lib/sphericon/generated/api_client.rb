@@ -6,6 +6,7 @@ require "microsoft_kiota_serialization_json"
 require "microsoft_kiota_serialization_multipart"
 require "microsoft_kiota_serialization_text"
 require_relative "./ad_spend/ad_spend_request_builder"
+require_relative "./ad_spend_loads/ad_spend_loads_request_builder"
 require_relative "./analytics/analytics_request_builder"
 require_relative "./attention/attention_request_builder"
 require_relative "./audit_entries/audit_entries_request_builder"
@@ -66,6 +67,11 @@ module Sphericon
       # The adSpend property
       def ad_spend
         Sphericon::Generated::AdSpend::AdSpendRequestBuilder.new(@path_parameters, @request_adapter)
+      end
+
+      # The adSpendLoads property
+      def ad_spend_loads
+        Sphericon::Generated::AdSpendLoads::AdSpendLoadsRequestBuilder.new(@path_parameters, @request_adapter)
       end
 
       # The analytics property
